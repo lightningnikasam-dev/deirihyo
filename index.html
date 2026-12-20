@@ -34,8 +34,15 @@
   .btn-blue { border-color: #2563eb; background: #dbeafe; color: #1e3a8a; }
   .btn-orange { border-color: #ea580c; background: #ffedd5; color: #7c2d12; }
   .btn-black { background: #000; color: #fff; }
-  .btn-red { border-color: #c0271d; color: #c0271d; }
   .btn-red-fill { border-color: #c0271d; background: #c0271d; color: #fff; }
+  .btn-icon { font-size: 1.25em; line-height: 1; margin-right: 5px; vertical-align: -0.12em; }
+  .tabs .btn-icon { font-size: 1.1em; margin-right: 3px; }
+  @media (max-width: 639px) {
+    .tabs button { padding: 6px 4px; }
+    .tabs button:nth-child(1) { flex: 0.85; }
+    .tabs button:nth-child(2) { flex: 1.5; }
+    .tabs button:nth-child(3) { flex: 0.85; }
+  }
   .row-flex { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   @media (min-width: 640px) { .row-flex { gap: 8px; } }
   .date-input { border: 1px solid #000; background: #fff; padding: 4px 6px; font-size: 14px; }
@@ -70,6 +77,9 @@
   .banner-ok { border: 2px solid #1e7a34; border-radius: 16px; background: #e9f7ee; color: #1e7a34; padding: 8px 12px; font-size: 14px; font-weight: 700; }
   .banner .banner-alert { margin-top: 8px; }
   .banner > .banner-alert:first-child { margin-top: 0; }
+  .banner-empty { border: 2px dashed #9aa0a6; border-radius: 16px; background: #f3f3f3; color: #5f6368; padding: 8px 12px; font-size: 14px; font-weight: 700; text-align: center; }
+  .banner-alert button { min-height: 0; border: 0; background: none; padding: 2px 1px; font: inherit; font-weight: 800; color: inherit; text-decoration: underline; text-underline-offset: 3px; border-radius: 6px; }
+  .banner-alert button:hover, .banner-alert button:focus-visible { background: #fff; }
 
   .controls { margin-top: 8px; }
   @media (min-width: 640px) { .controls { margin-top: 12px; } }
@@ -79,7 +89,11 @@
   .designate-note { margin-top: 12px; border: 2px solid #000; border-radius: 16px; background: #fff3c4; padding: 8px 12px; font-size: 14px; font-weight: 700; }
   .backup-note { font-size: 13px; color: #5f6368; }
 
-  .position-bar { position: sticky; top: 0; z-index: 40; margin-top: 8px; min-height: 40px; display: flex; align-items: center; border: 2px solid #000; border-radius: 999px; background: #1a1a1a; color: #fff; padding: 4px 16px; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+  .position-bar { position: sticky; top: 0; z-index: 40; margin-top: 8px; min-height: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 12px; row-gap: 2px; border: 2px solid #000; border-radius: 24px; background: #1a1a1a; color: #fff; padding: 4px 16px; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+  .pos-status { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .pos-chip { border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 800; white-space: nowrap; background: #3a3a3a; color: #e8e8e8; }
+  .pos-chip.ok { background: #1e7a34; color: #fff; }
+  .pos-chip.bad { background: #c0271d; color: #fff; }
   @media (min-width: 640px) { .position-bar { margin-top: 12px; min-height: 48px; padding: 6px 20px; } }
   .position-bar p { margin: 0; font-size: 18px; line-height: 1.35; font-weight: 800; }
   @media (min-width: 640px) { .position-bar p { font-size: 20px; } }
@@ -87,16 +101,17 @@
   .position-bar .placeholder { font-size: 14px; font-weight: 700; color: #cfcfcf; }
   @media (min-width: 640px) { .position-bar .placeholder { font-size: 16px; } }
 
-  .sheet-scroll { margin-top: 8px; overflow-x: auto; overscroll-behavior-x: contain; overscroll-behavior-y: auto; border: 2px solid #000; border-radius: 18px; box-shadow: 0 10px 28px rgba(0,0,0,.1); }
+  /* 表の中で縦横スクロールさせる。見出し（thead）と行名は sticky で常時表示。 */
+  .sheet-scroll { margin-top: 8px; overflow: auto; max-height: max(320px, calc(100dvh - 280px)); overscroll-behavior: contain; border: 2px solid #000; border-radius: 18px; box-shadow: 0 10px 28px rgba(0,0,0,.1); }
+  @media (max-width: 639px) { .sheet-scroll { max-height: max(300px, calc(100dvh - 340px)); } }
   .sheet-table { table-layout: fixed; width: 3104px; min-width: 3104px; max-width: 3104px; border-collapse: collapse; }
-  .sheet-table th, .sheet-table td { overflow: hidden; min-width: 0; border: 1px solid #000; text-align: center; vertical-align: middle; padding: 0; }
+  .sheet-table th, .sheet-table td { overflow: hidden; min-width: 0; border: 1px solid #000; text-align: center; vertical-align: middle; padding: 0; scroll-margin-top: 96px; scroll-margin-left: 120px; }
   .sheet-table thead th { position: sticky; z-index: 20; font-weight: 700; padding: 0 2px; }
   .sheet-table thead tr:nth-child(1) { height: 26px; }
   .sheet-table thead tr:nth-child(2) { height: 30px; }
   .sheet-table thead tr:nth-child(1) th { top: 0; background: #e8e8e8; font-size: 13px; }
   .sheet-table thead tr:nth-child(2) th { top: 26px; background: #f3f3f3; font-size: 12px; }
   .sheet-table thead tr:nth-child(3) th { top: 56px; background: #fff; font-size: 12px; }
-  .sheet-table thead th.hl-head { background: #ffcf3d !important; }
   .sheet-table thead th.sheet-corner { left: 0; z-index: 40; min-width: 112px; }
   .sheet-table thead tr:nth-child(3) th,
   .sheet-table thead th[rowspan="2"],
@@ -108,28 +123,25 @@
     padding: 0 6px; text-align: left; font-size: 13px; font-weight: 700; white-space: nowrap;
     border-right: 3px solid #000; box-shadow: 6px 0 6px -5px rgba(0,0,0,.45);
   }
-  .sheet-table tbody th[scope="row"].hl-rowlabel { background: #ffcf3d; }
   .sheet-table tbody th[scope="row"].bad-label { color: #c0271d; }
   .sheet-table tbody th .row-sub { display: block; font-size: 10px; font-weight: 400; color: #5f6368; }
   .sheet-table tbody th .row-sub.bad { font-weight: 700; color: #c0271d; }
   .sheet-table th.total-emphasis, .sheet-table td.total-emphasis { border: 3px solid #000; }
   .sheet-table tr.total-row { background: #f2f2f2; font-weight: 700; }
   .sheet-table tr.total-row th[scope="row"] { background: #f2f2f2; }
-  .sheet-table tr.total-row th[scope="row"].hl-rowlabel { background: #ffcf3d; }
   .sheet-table tr.carry-bad th[scope="row"] { background: #fdeceb; }
-  .sheet-table tr.carry-bad th[scope="row"].hl-rowlabel { background: #ffcf3d; }
   .thick-bottom { border-bottom: 3px solid #000 !important; }
   .v-text { display: inline-block; font-size: 11px; line-height: 1.25; letter-spacing: .1em; writing-mode: vertical-rl; }
   .cell-input { height: 44px; width: 100%; min-width: 0; border: 0; background: transparent; text-align: center; font-size: 16px; outline: none; padding: 0; }
   td.grey-cell { background: #b8b8b8; }
   td.total-cell { background: #f2f2f2; font-size: 14px; font-weight: 700; }
   td.total-cell.bad { background: #fdeceb; color: #c0271d; }
-  td.hl-cross { background: #fff6d6; }
-  td.hl-active { background: #ffe9a8; }
-  td.grey-cell.hl-cross { background: #d0c193; }
-  td.grey-cell.hl-active { background: #bfae7c; }
-  td.total-cell.hl-cross, .sheet-table tr.total-row td.hl-cross { background: #ffedb0; }
-  td.total-cell.hl-active, .sheet-table tr.total-row td.hl-active { background: #ffe9a8; }
+  /* 選択中のセルだけを示す（行・列全体の十字表示はしない） */
+  td.hl-active { background: #ffd54f; outline: 3px solid #c0271d; outline-offset: -3px; }
+  td.hl-active input { font-weight: 700; }
+  td.grey-cell.hl-active { background: #c9a227; }
+  td.total-cell.hl-active, .sheet-table tr.total-row td.hl-active { background: #ffd54f; }
+  td.total-cell.bad.hl-active { background: #ffb08a; }
   td.sub-bad { background: #fdeceb !important; }
   .sub-top { display: flex; align-items: center; justify-content: center; gap: 2px; border-bottom: 1px dotted #9aa0a6; height: 20px; }
   .sub-top .toku { font-size: 10px; font-weight: 700; color: #5f6368; }
@@ -140,9 +152,8 @@
   .designate-btn { height: 44px; width: 100%; min-width: 0; border: 0; border-radius: 0; text-align: center; font-size: 16px; padding: 0; }
   .designate-btn.is-grey { background: #666; color: #fff; }
   .designate-btn.is-open { background: #eaf4ff; outline: 2px dashed #5b8def; outline-offset: -2px; }
-  .designate-btn.is-open.hl-cross { background: #ffedb0; }
-  .designate-btn.is-open.hl-active { background: #ffe9a8; outline-color: #c0271d; }
-  .designate-btn.is-grey.hl-active { outline: 2px solid #c0271d; outline-offset: -2px; }
+  .designate-btn.is-open.hl-active { background: #ffd54f; outline: 3px solid #c0271d; outline-offset: -3px; }
+  .designate-btn.is-grey.hl-active { background: #8a6d1f; outline: 3px solid #c0271d; outline-offset: -3px; }
   .designate-btn .sub-note { font-size: 10px; }
   .total-content-sub { display: block; font-size: 10px; line-height: 1.25; font-weight: 400; color: #5f6368; }
   .total-content-main { display: block; line-height: 1.25; }
@@ -150,9 +161,6 @@
   details.help summary { cursor: pointer; padding: 4px 0; font-size: 14px; font-weight: 700; }
   details.help p { margin: 4px 0 0; font-size: 12px; line-height: 1.8; color: #5f6368; }
   details.help.plain p { font-size: 14px; line-height: 1.7; }
-
-  .rotated-stage { position: fixed; inset: 0; z-index: 60; background: #fff; overflow: hidden; }
-  .rotated-box { width: 100vh; width: 100dvh; height: 100vw; height: 100dvw; transform-origin: 0 0; transform: rotate(90deg) translateY(-100%); overflow-y: auto; overflow-x: hidden; background: #fff; padding: 10px; }
 
   .panel { overflow: hidden; border: 2px solid #000; border-radius: 16px; background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
   .panel > h2, .panel > h3 { margin: 0; border-bottom: 2px solid #000; background: #f3f3f3; padding: 8px 12px; font-size: 18px; }
@@ -206,11 +214,16 @@
     .print-only { display: block; }
     .app { padding: 0 !important; }
     .approvals { display: flex !important; }
-    .rotated-stage { position: static !important; overflow: visible !important; }
-    .rotated-box { transform: none !important; width: auto !important; height: auto !important; overflow: visible !important; padding: 0 !important; }
     .sheet-scroll { overflow: visible !important; max-height: none !important; border-radius: 0 !important; box-shadow: none !important; }
     .sheet-table { font-size: 9px; zoom: 0.488 !important; }
     .sheet-table th { position: static !important; box-shadow: none !important; }
+    td.hl-active, .designate-btn.hl-active { outline: none !important; }
+    td.hl-active:not(.grey-cell):not(.total-cell) { background: transparent !important; }
+    td.grey-cell.hl-active { background: #b8b8b8 !important; }
+    td.total-cell.hl-active { background: #f2f2f2 !important; }
+    td.sub-bad.hl-active { background: #fdeceb !important; }
+    .designate-btn.is-open.hl-active { background: transparent !important; }
+    .designate-btn.is-grey.hl-active { background: #666 !important; }
     .monthly-report table { font-size: 11px; }
     .monthly-report .panel { box-shadow: none !important; }
     .monthly-report .report-chart { break-inside: avoid; }
@@ -223,8 +236,8 @@
 <script>
 "use strict";
 /* 書留 通常 郵便物出入票（GitHub版）
-   1つのHTMLファイルで動く版。入力した数字・マス指定・前年比較の手入力は
-   このブラウザの中（localStorage）に保存され、月次レポートまで残ります。
+   1つのHTMLファイルで動く版。入力した数値・欄指定・前年入力は
+   このブラウザの中（localStorage）に保存され、月報まで残ります。
    別のPC・別のブラウザとは共有されません。バックアップの書き出し／
    読み込みでファイルとして持ち出せます。 */
 var STORAGE_KEY = "shuryu-deirihyo-github-v1";
@@ -256,9 +269,9 @@ var ZAN_COLS = [36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52];
 var DAILY_GROUPS = [[1,2],[3,4],[8,19],[20,22],[23,28],[36,37],[38,43],[44,46]];
 var APPROVALS = ["局長","副部長","部長","課長","課長代理","早番","遅番"];
 var REPORT_METRICS = [
-  { key: "inTotal", label: "入の部合計" },
-  { key: "outTotal", label: "出の部合計" },
-  { key: "zanTotal", label: "残の部合計" },
+  { key: "inTotal", label: "入合計" },
+  { key: "outTotal", label: "出合計" },
+  { key: "zanTotal", label: "残合計" },
   { key: "zanFuzai", label: "残・窓交付 不在留置" },
   { key: "tokubetsu", label: "特別送達" }
 ];
@@ -482,12 +495,11 @@ var view = "sheet";
 var date = toDateString(new Date());
 var month = date.slice(0, 7);
 var designateMode = false;
-var rotated = false;
 var fitMode = false;
 var activeCell = null;
 var notice = null;
-var confirmClearAll = false;
 var pendingImport = null;
+var pendingAction = null; /* 確認待ち操作（繰越上書き・灰色化・印刷） */
 var prevYearStatus = null;
 var prevYearError = null;
 
@@ -506,7 +518,7 @@ function openSheet(d) {
   if (total <= 0) return;
   ensureSheet(d).values[key] = total;
   saveData();
-  notice = "前日の残 " + total + "個を前日繰越持ち戻りに繰り越しました";
+  notice = "前日残" + total + "個を繰越済";
 }
 function prevZanTotal(d) {
   var prev = data.sheets[shiftDate(d, -1)];
@@ -549,6 +561,8 @@ function sheetCalc(d) {
     grey: grey, sheet: sheet, eff: eff, effSub: effSub,
     mismatches: mismatches, subMismatches: subMismatches,
     prevZan: pzt, carryTotal: carryTotal, carryMismatch: carryMismatch,
+    hasInInput: hasInInput,
+    hasAnyInput: Object.keys(eff).length > 0 || Object.keys(effSub).length > 0,
     shimeOk: hasInInput && mismatches.length === 0 && !carryMismatch && subMismatches.length === 0,
     totals: computeTotals(eff), hikitsugi: computeHikitsugi(eff),
     subTotals: subTotals
@@ -557,28 +571,33 @@ function sheetCalc(d) {
 function bannerHtml(calc) {
   var html = "";
   if (calc.shimeOk) {
-    html += '<div class="banner-ok-big"><span class="big">締めOK</span><span class="sub">全行一致しています（入 ＝ 差立＋配達＋窓交付 ＋ 残）'
-      + (calc.prevZan !== null ? "／前日繰越も前日の残の部合計と一致しています" : "") + "</span></div>";
+    html += '<div class="banner-ok-big"><span class="big">締めOK</span><span class="sub">全行一致（入＝出＋残）'
+      + (calc.prevZan !== null ? "／前日繰越も一致" : "") + "</span></div>";
   } else if (calc.mismatches.length > 0) {
-    html += '<div role="alert" class="banner-alert">合わない行があります：'
+    html += '<div role="alert" class="banner-alert">不一致行（押すとその行へ）：'
       + calc.mismatches.map(function (m) {
-          return m.row + "行目（" + esc(m.label) + "）が " + Math.abs(m.diff) + " 個合いません［" + (m.diff > 0 ? "入が多い" : "出＋残が多い") + "］";
+          return '<button type="button" data-action="jump-row" data-row="' + (m.row - 1) + '">'
+            + m.row + "行目（" + esc(m.label) + "）が " + Math.abs(m.diff) + "個差［" + (m.diff > 0 ? "入過多" : "出＋残過多") + "］</button>";
         }).join("、") + "</div>";
+  } else if (!calc.hasAnyInput) {
+    html += '<div class="banner-empty">未入力</div>';
   } else {
-    html += '<div class="banner-ok">全行一致しています（入 ＝ 差立＋配達＋窓交付 ＋ 残）'
-      + (calc.subMismatches.length > 0 ? "。ただし特別送達の別計に問題があります（下の警告）" : "") + "</div>";
+    html += '<div class="banner-ok">全行一致（入＝出＋残）'
+      + (calc.subMismatches.length > 0 ? "。但し特送別計に問題有（下記警告）" : "") + "</div>";
   }
   if (calc.carryMismatch && calc.prevZan !== null) {
-    html += '<div role="alert" class="banner-alert">前日繰越が前日の残の部合計と '
-      + Math.abs(calc.carryTotal - calc.prevZan) + "個合いません（繰越 " + calc.carryTotal
-      + " 個／前日の残 " + calc.prevZan + " 個）</div>";
+    html += '<div role="alert" class="banner-alert">'
+      + '<button type="button" data-action="jump-cell" data-row="0" data-col="' + CARRY_DEST_COL + '">前日繰越不一致：'
+      + Math.abs(calc.carryTotal - calc.prevZan) + "個差（繰越" + calc.carryTotal
+      + "／前日残" + calc.prevZan + "）</button></div>";
   }
   if (calc.subMismatches.length > 0) {
-    html += '<div role="alert" class="banner-alert">特別送達の別計が主数より多いマスがあります（別計は主数の内数です）：'
+    html += '<div role="alert" class="banner-alert">特送別計超過（内数・押すとその欄へ）：'
       + calc.subMismatches.map(function (m) {
-          return m.row + "行目（" + esc(m.label) + "）"
+          return '<button type="button" data-action="jump-cell" data-row="' + (m.row - 1) + '" data-col="' + m.col + '" data-sub="1">'
+            + m.row + "行目（" + esc(m.label) + "）"
             + (m.col === 30 ? "窓交付・不在留置（出の部）" : "残の部・窓交付・不在留置")
-            + "は主数 " + m.main + " 個に対して特 " + m.sub + " 個";
+            + " 主数" + m.main + "／特" + m.sub + "</button>";
         }).join("、") + "</div>";
   }
   return html;
@@ -670,7 +689,7 @@ function sheetTableHtml(calc) {
   for (var r = 0; r < 29; r++) {
     if (r === 7) {
       h += '<tr class="total-row"><th scope="row" class="total-emphasis thick-bottom" data-rowlabel="7">繰越（引継）'
-        + '<span class="row-sub">午前（早番）の小計</span></th>';
+        + '<span class="row-sub">午前小計</span></th>';
       for (c = 1; c <= 53; c++) {
         var hsub = calc.subTotals[c] ? calc.subTotals[c].upper : 0;
         h += '<td class="total-emphasis thick-bottom" data-r="7" data-c="' + c
@@ -685,7 +704,7 @@ function sheetTableHtml(calc) {
     h += "<tr" + (carryBad ? ' class="carry-bad" data-carryrow="1"' : "") + ">"
       + '<th scope="row" data-rowlabel="' + r + '"' + (bad ? ' class="bad-label"' : "") + ">"
       + esc(ROWS[r])
-      + (r === 0 ? '<span class="row-sub bad" data-carrynote="1"' + (carryBad ? "" : ' style="display:none"') + ">前日の残と合っていません</span>" : "")
+      + (r === 0 ? '<span class="row-sub bad" data-carrynote="1"' + (carryBad ? "" : ' style="display:none"') + ">前日残と不一致</span>" : "")
       + "</th>";
     var inSum = sumCols(calc.eff, r, IN_COLS);
     var outSum = sumCols(calc.eff, r, OUT_COLS);
@@ -700,7 +719,7 @@ function sheetTableHtml(calc) {
             + (grey ? "is-grey" : "is-open") + '" data-action="toggle-grey" data-key="' + key
             + '" data-r="' + r + '" data-c="' + c + '" aria-pressed="' + grey + '" aria-label="'
             + (r + 1) + "行目 " + esc(ROWS[r]) + " " + esc(TOTAL_LABELS[c]) + "：現在は"
-            + (grey ? "使わない合計セル" : "使う合計セル") + 'です。タップで切り替えます">'
+            + (grey ? "不要合計欄" : "使用合計欄") + '。選択で切替">'
             + (grey ? "" : v || "") + "</button></td>";
         } else if (grey) {
           h += '<td class="total-emphasis grey-cell" data-r="' + r + '" data-c="' + c
@@ -716,7 +735,7 @@ function sheetTableHtml(calc) {
           + (grey ? "is-grey" : "is-open") + '" data-action="toggle-grey" data-key="' + key
           + '" data-r="' + r + '" data-c="' + c + '" aria-pressed="' + grey + '" aria-label="'
           + (r + 1) + "行目 " + esc(ROWS[r]) + " " + esc(COL_LABELS[c] || "") + "：現在は"
-          + (grey ? "入力できないマス" : "入力できるマス") + 'です。タップで切り替えます">'
+          + (grey ? "入力不可欄" : "入力可欄") + '。選択で切替">'
           + (calc.sheet.values[key] || "")
           + (SUB_COLS[c] && calc.sheet.subValues[key] ? '<span class="sub-note"> 特' + calc.sheet.subValues[key] + "</span>" : "")
           + "</button></td>";
@@ -742,40 +761,55 @@ function sheetTableHtml(calc) {
     }
     h += "</tr>";
   }
-  h += totalRowHtml("小計", "午後（夜勤）の小計", 100, "sub", calc);
+  h += totalRowHtml("小計", "午後小計", 100, "sub", calc);
   h += totalRowHtml("合計", "", 101, "grand", calc);
   h += totalRowHtml("日計", "", 102, "daily", calc);
   h += "</tbody></table>";
-  h += '<details class="help no-print"><summary>使い方・ルールの説明（タップで開く）</summary><p>'
-    + "上段（1〜8行目）が午前（早番）、下段（9〜29行目）が午後（夜勤）です。7行目の「予備」は上段の予備の入力行です。「繰越（引継）」の行は入力する行ではなく、上段（1〜7行目）の小計を自動計算して表示する行です。小計＝下段（9〜29行目）の合計、合計＝上段（1〜7行目）＋小計、日計＝合計と同じ値です（ただし日計の行だけは、列ごとではなく項目ごとにまとめた合計で表示します：入の部は引受計・到着計（いずれも一般＋簡易）・前日繰越持ち戻り・窓口から、差立は全便ひとまとめの計、配達は通配計・速達計・局内、残の部は差立計・配達計・翌々以降計・局内です。窓交付は項目ごとの表示で、各部の合計列もそのままです）。"
-    + "グレーのマスは使わないマスです。「マス指定モード」でマスをタップすると「入力できる／入力できない（グレー）」を切り替えられます（指定は全ての日付に共通で自動保存されます）。各行の合計セルも同じモードで「使う／使わない」を選べます。使わない合計セルはグレーになって数字が表示されませんが、計算には影響しません。"
-    + "監査チェックは各行の「入 ＝ 出（差立＋配達＋窓交付）＋残」が対象で、入の部が空なのに出の部・残の部に数字が入っている行も不一致として警告します。「締めOK」は、入の部に1件以上の数字が入っていて、全行が一致し、前日繰越チェックも一致し、特別送達の別計が主数を超えていないときだけ表示されます。"
-    + "前日繰越は、前日の票がある日に限り「前日繰越持ち戻り」に入った数と前日の残の部合計を比べ、合わない場合は警告が出て前日繰越の行が赤くなります。繰り越しは設定不要で完全自動です。前日の残の合計（窓交付分も含む全合計）が、翌日の票を開いたときに「前日繰越持ち戻り」のセルへ、セルが空のときだけ自動で入ります。青い「前日の残を繰り越す」とオレンジの「残数を翌日へ繰り越す」は手動の繰り越しで、数字が入っていても上書きします。"
-    + "セルを選ぶと、その行と列がうっすら黄色くハイライトされ、見出しと行名は濃い黄色になります。表の上の黒いバー（現在地バー）には「行名 × 列の項目名」が大きく表示されます。マウスのホイールでは数字は変わらず、画面が上下にスクロールします（Shiftキーを押しながらホイールを回すと表が左右に動きます）。"
-    + "窓交付・不在留置のセル（出の部と残の部）は2段入力で、上段の小さい「特」の欄に特別送達の別計（内数）を入力でき、下段が通常の数です。別計は主数の内数なので合計には加算されません。別計が主数より大きい場合はそのマスが赤くなり警告が出て、「締めOK」にはなりません（保存自体は止めません）。"
-    + "「横向き表示」は編集画面全体を90°回転して表示します（スマホの画面回転ロックがオンのとき用です）。「全体表示（画面幅に合わせる）」は表全体が画面の横幅に収まるまで縮小して表示します。全体を見渡して確認するとき用で、数字の入力は「通常表示に戻す」で元の大きさに戻してから行うのがおすすめです（縮小中も入力自体はできます）。印刷の形はどちらの表示でも変わりません。"
-    + "このGitHub版では、入力した数字・マス指定・前年比較の手入力はこのブラウザの中に保存され、月次レポートまで残ります。別のPCや別のブラウザとは共有されず、ブラウザの履歴・サイトデータを消すと数字も消えます。大事な区切りでは「バックアップを書き出す」でファイルを保存しておいてください。読み込むと、今の数字はファイルの内容に置き換わります。「全ての日の数字を消す」は全ての日の数字（別計含む）を消してまっさらにします（マス指定などの設定は残ります）。"
+  h += '<details class="help no-print"><summary>使い方・規則</summary><p>'
+    + "【構成】上段1〜7行＝午前（早番、7行目予備含む）、下段9〜29行＝午後（夜勤）。8行目「繰越（引継）」＝上段小計（自動表示・入力不可）。小計＝下段合計、合計＝上段＋小計、日計＝合計（但し項目別集約：入＝引受計・到着計・前日繰越持ち戻り・窓口から、差立＝全便計、配達＝通配計・速達計・局内、残＝差立計・配達計・翌々以降計・局内、窓交付＝項目別、各部合計列は通常表示）。"
+    + "【灰色欄】入力不可欄。「灰色欄指定」で切替（全日付共通・自動保存）。各行合計欄も指定可。不要合計は灰色・非表示、計算影響なし。"
+    + "【照合】各行「入＝出（差立＋配達＋窓交付）＋残」。入空欄でも出・残有なら不一致警告。「締めOK」条件：入1件以上、全行一致、前日繰越一致、特送別計≦主数。"
+    + "【繰越】前日票有の場合のみ、前日繰越持ち戻り数と前日残合計を照合。不一致時は警告＋前日繰越行を赤表示。自動繰越（設定不要）：前日残合計（窓交付含む）を、翌日票表示時に空欄の前日繰越持ち戻り欄へ自動入力。青「前日残を繰越」・橙「残数を翌日へ繰越」は手動上書き。"
+    + "【選択欄】選択欄のみ黄地＋赤太枠（十字表示なし）。上部黒バーに「行名×列項目名」と締め状態・保存状態を常時表示。表は枠内で縦横スクロールし、見出し・行名は常時表示。ホイールで数値は不変、表を上下移動。Shift＋ホイールで表左右移動。"
+    + "【キー入力】Enter＝右横の次の入力可欄へ（灰色・合計は飛ばす。行末では次の行の先頭へ。Shift＋Enter＝逆順）。矢印キー＝上下左右の入力可欄へ移動。欄選択時は数字を全選択（そのまま打てば上書き）。"
+    + "【警告】空欄時は「未入力」。不一致の警告は押すとその行・欄へ移動。不一致のまま印刷する場合は一度確認。"
+    + "【特送別計】窓交付・不在留置欄（出・残）は2段入力：上段「特」＝特別送達別計（内数）、下段＝主数。別計は合計加算なし。別計＞主数なら赤表示＋警告、締めOK不可（保存可）。"
+    + "【全体表示】表全体を画面幅まで縮小。確認用。入力は「通常表示」復帰後推奨（縮小中も入力可）。印刷形式不変。"
+    + "【保存】数値・欄指定・前年入力は本ブラウザ内に保存、月報も保持。別PC・別ブラウザと非共有。履歴・サイトデータ削除で消失。区切り毎に「バックアップ書出」推奨。読込時は現数値を置換。手動繰越の上書き・数値のある欄の灰色化は確認付き。"
     + "</p></details></div>";
   return h;
 }
-function positionBarHtml() {
-  if (activeCell) {
-    return '<div class="position-bar no-print" aria-live="polite"><p>'
-      + esc(activeCell.label) + '<span class="x">×</span>' + esc(colPath(activeCell.c)) + "</p></div>";
-  }
-  return '<div class="position-bar no-print" aria-live="polite"><p class="placeholder">セルを選ぶと、ここに「行名 × 列の項目名」が大きく表示されます</p></div>';
+function statusChipsHtml(calc) {
+  var badCount = calc.mismatches.length + calc.subMismatches.length + (calc.carryMismatch ? 1 : 0);
+  var chip;
+  if (calc.shimeOk) chip = '<span class="pos-chip ok">締めOK</span>';
+  else if (badCount > 0) chip = '<span class="pos-chip bad">不一致 ' + badCount + "件</span>";
+  else if (!calc.hasAnyInput) chip = '<span class="pos-chip">未入力</span>';
+  else chip = '<span class="pos-chip ok">全行一致</span>';
+  chip += storageOk
+    ? '<span class="pos-chip">保存済</span>'
+    : '<span class="pos-chip bad">保存不可</span>';
+  return chip;
+}
+function positionBarHtml(calc) {
+  var label = activeCell
+    ? "<p data-pos-label=\"1\">" + esc(activeCell.label) + '<span class="x">×</span>' + esc(colPath(activeCell.c)) + "</p>"
+    : '<p class="placeholder" data-pos-label="1">セル選択で「行名×列名」を表示</p>';
+  return '<div class="position-bar no-print" aria-live="polite">' + label
+    + '<span class="pos-status" data-pos-status="1">' + statusChipsHtml(calc) + "</span></div>";
 }
 function sheetViewHtml() {
   var calc = sheetCalc(date);
   var todayStr = toDateString(new Date());
   var dayDiff = Math.round((new Date(date + "T00:00:00") - new Date(todayStr + "T00:00:00")) / 86400000);
-  var rel = dayDiff === -1 ? "前日（昨日）の票です" : dayDiff === 1 ? "翌日（明日）の票です"
-    : dayDiff < -1 ? (-dayDiff) + "日前の票です" : dayDiff > 1 ? dayDiff + "日後の票です" : null;
+  var rel = dayDiff === -1 ? "前日の票" : dayDiff === 1 ? "翌日の票"
+    : dayDiff < -1 ? (-dayDiff) + "日前" : dayDiff > 1 ? dayDiff + "日後" : null;
   var h = '<div class="form-head">'
     + '<div class="no-print row-flex" style="padding-top:4px">'
     + '<button type="button" class="btn btn-blue" data-action="prev-day" aria-label="前日の票へ">◀ 前日</button>'
     + '<input type="date" class="date-input" data-date-input="1" aria-label="日付" value="' + date + '">'
-    + '<button type="button" class="btn btn-orange" data-action="next-day" aria-label="翌日の票へ">翌日 ▶</button></div>'
+    + '<button type="button" class="btn btn-orange" data-action="next-day" aria-label="翌日の票へ">翌日 ▶</button>'
+    + '<button type="button" class="btn' + (date === todayStr ? " btn-black" : "") + '" data-action="today" aria-label="今日の票へ">今日</button></div>'
     + '<div><p class="form-date" style="margin:0">' + formatJapaneseDate(date) + "</p>"
     + (rel ? '<span class="rel-badge no-print ' + (dayDiff < 0 ? "rel-past" : "rel-future") + '">' + rel + "</span>" : "")
     + "</div>"
@@ -785,45 +819,44 @@ function sheetViewHtml() {
     + "</div></div>";
   h += '<div class="banner no-print" data-banner="1" aria-live="polite">' + bannerHtml(calc) + "</div>";
   h += '<div class="controls no-print row-flex">'
-    + '<button type="button" class="btn btn-blue" data-action="carry-prev">前日の残を繰り越す</button>'
-    + '<button type="button" class="btn btn-orange" data-action="carry-next">残数を翌日へ繰り越す</button>'
-    + '<button type="button" class="btn" data-action="print">印刷する</button>'
+    + '<button type="button" class="btn btn-blue" data-action="carry-prev"><span class="btn-icon" aria-hidden="true">↩️</span>前日残を繰越</button>'
+    + '<button type="button" class="btn btn-orange" data-action="carry-next"><span class="btn-icon" aria-hidden="true">↪️</span>残数を翌日へ繰越</button>'
+    + '<button type="button" class="btn" data-action="print"><span class="btn-icon" aria-hidden="true">🖨️</span>印刷</button>'
     + '<button type="button" class="btn' + (designateMode ? " btn-black" : "") + '" data-action="toggle-designate" aria-pressed="' + designateMode + '">'
-    + (designateMode ? "マス指定モードを終わる" : "マス指定モード") + "</button>"
-    + '<button type="button" class="btn' + (rotated ? " btn-black" : "") + '" data-action="toggle-rotated" aria-pressed="' + rotated + '">'
-    + (rotated ? "縦向き表示に戻す" : "横向き表示") + "</button>"
+    + '<span class="btn-icon" aria-hidden="true">⬛</span>' + (designateMode ? "指定終了" : "灰色欄指定") + "</button>"
     + '<button type="button" class="btn' + (fitMode ? " btn-black" : "") + '" data-action="toggle-fit" aria-pressed="' + fitMode + '">'
-    + (fitMode ? "通常表示に戻す" : "全体表示（画面幅に合わせる）") + "</button>"
-    + '<button type="button" class="btn btn-red" data-action="ask-clear-all" aria-expanded="' + confirmClearAll + '">全ての日の数字を消す</button>'
+    + '<span class="btn-icon" aria-hidden="true">🔍</span>' + (fitMode ? "通常表示" : "全体表示") + "</button>"
     + '<span class="small dim" data-save-state="1" aria-live="polite">'
-    + (storageOk ? "保存済み（このブラウザ）" : '<span class="bold" style="color:#c0271d">このブラウザに保存できません。入力はこの画面に残っています</span>')
+    + (storageOk ? "保存済" : '<span class="bold" style="color:#c0271d">保存不可：入力は画面上に保持</span>')
     + "</span></div>";
   h += '<div class="controls no-print row-flex" style="margin-top:6px">'
-    + '<button type="button" class="btn" data-action="export-backup">バックアップを書き出す</button>'
-    + '<button type="button" class="btn" data-action="import-backup">バックアップを読み込む</button>'
+    + '<button type="button" class="btn" data-action="export-backup"><span class="btn-icon" aria-hidden="true">💾</span>バックアップ書出</button>'
+    + '<button type="button" class="btn" data-action="import-backup"><span class="btn-icon" aria-hidden="true">📂</span>バックアップ読込</button>'
     + '<input type="file" accept=".json,application/json" data-import-file="1" style="display:none" aria-label="バックアップファイルを選ぶ">'
-    + '<span class="backup-note">数字はこのブラウザに保存されます。別のPCへ移すときや、履歴を消す前に書き出してください。</span></div>';
-  if (confirmClearAll) {
-    h += '<div role="alert" class="confirm-box no-print"><p>全ての日の票に入力された数字（特別送達の別計も含む）を全て消して、まっさらにします。グレーのマス指定などの設定は残ります。消した数字は元に戻せません。</p>'
-      + '<div class="row-flex"><button type="button" class="btn btn-red-fill" data-action="clear-all">はい、全ての日の数字を消す</button>'
-      + '<button type="button" class="btn" data-action="cancel-clear-all">やめる</button></div></div>';
-  }
+    + '<span class="backup-note">本ブラウザに保存。別PC移行・履歴削除前に書出。</span>'
+    + "</div>";
   if (pendingImport) {
     var days = Object.keys(pendingImport.sheets).length;
     h += '<div role="alert" class="confirm-box no-print"><p>バックアップ（' + days
-      + '日分の票）を読み込みます。今このブラウザに入っている数字・マス指定・前年比較の手入力は、ファイルの内容に置き換わります。</p>'
-      + '<div class="row-flex"><button type="button" class="btn btn-red-fill" data-action="apply-import">はい、読み込む</button>'
-      + '<button type="button" class="btn" data-action="cancel-import">やめる</button></div></div>';
+      + '日分）読込。現在の数値・欄指定・前年入力は全て置換されます。</p>'
+      + '<div class="row-flex"><button type="button" class="btn btn-red-fill" data-action="apply-import"><span class="btn-icon" aria-hidden="true">📂</span>読込実行</button>'
+      + '<button type="button" class="btn" data-action="cancel-import"><span class="btn-icon" aria-hidden="true">✖️</span>取消</button></div></div>';
   }
   if (notice) h += '<p class="notice no-print" aria-live="polite">' + esc(notice) + "</p>";
   if (designateMode) {
-    h += '<div role="status" class="designate-note no-print">マス指定モード中：マスをタップすると「入力できるマス ⇔ 入力できないマス（グレー）」が切り替わります。この指定は全ての日付の票に共通で、自動で保存されます。数字の入力はできません。グレーのマスに数字が入っていた場合は、その数字は消えます（窓交付・不在留置のマスでは、特別送達の別計も一緒に消えます）。各行の合計セル（入の部 合計・出の合計・残の部 合計）もタップで指定できます：いらない合計セルはグレーになって数字が表示されなくなりますが、計算には影響しません。小計・合計・日計・繰越（引継）の行は指定できません。</div>';
+    h += '<div role="status" class="designate-note no-print">灰色欄指定中：欄選択で「入力可⇔入力不可（灰色）」切替。全日付共通・自動保存。数値入力不可。灰色化した欄の数値（特送別計含む）は削除。各行合計欄も指定可：不要合計は灰色・非表示（計算影響なし）。小計・合計・日計・引継行は指定不可。</div>';
   }
-  h += positionBarHtml();
+  if (pendingAction) {
+    h += '<div role="alert" class="confirm-box no-print"><p>' + esc(pendingAction.message) + "</p>"
+      + '<div class="row-flex"><button type="button" class="btn btn-red-fill" data-action="confirm-pending">'
+      + esc(pendingAction.confirmLabel) + "</button>"
+      + '<button type="button" class="btn" data-action="cancel-pending"><span class="btn-icon" aria-hidden="true">✖️</span>取消</button></div></div>';
+  }
+  h += positionBarHtml(calc);
   h += sheetTableHtml(calc);
   return h;
 }
-/* ---------------- 午前・午後まとめ画面 ---------------- */
+/* ---------------- 午前・午後集計画面 ---------------- */
 function halfSummaryFrom(arr) {
   function v(c) { return arr[c] || 0; }
   function sumRange(a, b) { var s = 0; for (var c = a; c <= b; c++) s += v(c); return s; }
@@ -838,16 +871,16 @@ function halfSummaryFrom(arr) {
 }
 function halfSummaryTableHtml(title, d) {
   var rows = [
-    { label: "入の部 引受", ippan: d.uketukeIppan, kani: d.uketukeKani, total: d.uketukeIppan + d.uketukeKani },
-    { label: "入の部 到着", ippan: d.tochakuIppan, kani: d.tochakuKani, total: d.tochakuIppan + d.tochakuKani },
+    { label: "入・引受", ippan: d.uketukeIppan, kani: d.uketukeKani, total: d.uketukeIppan + d.uketukeKani },
+    { label: "入・到着", ippan: d.tochakuIppan, kani: d.tochakuKani, total: d.tochakuIppan + d.tochakuKani },
     { label: "前日繰越持ち戻り", total: d.mochibori },
     { label: "窓口から", total: d.madoguchi },
     { label: "入合計", total: d.inTotal, bold: true },
     { label: "差立", ippan: d.sashitateIppan, kani: d.sashitateKani, total: d.sashitateIppan + d.sashitateKani },
     { label: "配達", total: d.haitatsu },
     { label: "窓交付", total: d.madokofu },
-    { label: "出の部合計", total: d.outTotal, bold: true },
-    { label: "残の部", total: d.zanTotal, bold: true }
+    { label: "出合計", total: d.outTotal, bold: true },
+    { label: "残合計", total: d.zanTotal, bold: true }
   ];
   var h = '<div class="panel"><h3 style="font-size:20px">' + esc(title) + '</h3>'
     + '<table class="plain" style="font-size:18px"><thead><tr><th scope="col" class="lbl">項目</th>'
@@ -864,24 +897,24 @@ function summaryViewHtml() {
   var calc = sheetCalc(date);
   var hasAny = Object.keys(calc.eff).length > 0;
   var h = '<div class="no-print row-flex">'
-    + '<button type="button" class="btn btn-blue" data-action="prev-day" aria-label="前日のまとめへ">◀ 前日</button>'
+    + '<button type="button" class="btn btn-blue" data-action="prev-day" aria-label="前日の集計へ">◀ 前日</button>'
     + '<input type="date" class="date-input" data-date-input="1" aria-label="日付" value="' + date + '">'
-    + '<button type="button" class="btn btn-orange" data-action="next-day" aria-label="翌日のまとめへ">翌日 ▶</button>'
+    + '<button type="button" class="btn btn-orange" data-action="next-day" aria-label="翌日の集計へ">翌日 ▶</button>'
     + '<p class="bold" style="margin:0;font-size:18px">' + formatJapaneseDate(date) + "</p></div>"
-    + '<h2 class="view-title">午前・午後のまとめ<span class="sub">午前は繰越（引継）行、午後は小計行の数値です</span></h2>';
+    + '<h2 class="view-title">午前・午後集計<span class="sub">午前＝引継行／午後＝小計行</span></h2>';
   if (!hasAny) {
-    h += '<p class="empty-note">この日の票にはまだ数字が入っていません。出入票の画面で数字を入力すると、ここに午前・午後のまとめが表示されます。</p>';
+    h += '<p class="empty-note">当日未入力。出入票で入力後、集計を表示します。</p>';
   }
   h += '<div class="half-grid">'
     + halfSummaryTableHtml("午前（早番）", halfSummaryFrom(calc.hikitsugi))
     + halfSummaryTableHtml("午後（夜勤）", halfSummaryFrom(calc.totals.sub))
     + "</div>"
-    + '<details class="help plain"><summary>この画面の説明（タップで開く）</summary>'
-    + '<p class="dim">入の部は引受・到着（いずれも一般・簡易・計）と前日繰越持ち戻り・窓口から・入合計、出の部は差立（一般の計・簡易の計・合計）と配達・窓交付の計と出の部合計、それに残の部の計です。この画面は見るだけの集計で、数字の入力は出入票の画面で行います。</p></details>';
+    + '<details class="help plain"><summary>説明</summary>'
+    + '<p class="dim">入＝引受・到着（一般・簡易・計）・前日繰越持ち戻り・窓口から・入合計。出＝差立（一般計・簡易計・合計）・配達計・窓交付計・出合計。残合計も表示。閲覧専用、入力は出入票画面。</p></details>';
   return h;
 }
 
-/* ---------------- 月次レポート画面 ---------------- */
+/* ---------------- 月報画面 ---------------- */
 function dayAggregates(eff, effSub) {
   function sumAll(cols) {
     var s = 0;
@@ -945,7 +978,7 @@ function diffHtml(current, base, missingLabel) {
   var up = diff > 0;
   return '<span class="' + (up ? "diff-up" : "diff-down") + '">'
     + (up ? "▲" : "▼") + " " + (diff > 0 ? "+" + diff : diff)
-    + (pct !== null ? "（" + (pct > 0 ? "+" : "") + pct.toFixed(1) + "%）" : "（相手が0のため％なし）")
+    + (pct !== null ? "（" + (pct > 0 ? "+" : "") + pct.toFixed(1) + "%）" : "（相手0・％無）")
     + "</span>";
 }
 function reportViewHtml() {
@@ -956,37 +989,37 @@ function reportViewHtml() {
     + '<button type="button" class="btn" data-action="prev-month" aria-label="前月へ">◀ 前月</button>'
     + '<input type="month" class="date-input" data-month-input="1" aria-label="表示する月" value="' + month + '">'
     + '<button type="button" class="btn" data-action="next-month" aria-label="翌月へ">翌月 ▶</button>'
-    + '<p class="bold" style="margin:0">' + formatMonthLabel(month) + "の月次レポート</p>"
-    + '<button type="button" class="btn" data-action="print">印刷する</button></div>'
-    + '<h1 class="print-only" style="font-size:24px">月次レポート（' + formatMonthLabel(month) + "）</h1>"
+    + '<p class="bold" style="margin:0">' + formatMonthLabel(month) + " 月報</p>"
+    + '<button type="button" class="btn" data-action="print"><span class="btn-icon" aria-hidden="true">🖨️</span>印刷</button></div>'
+    + '<h1 class="print-only" style="font-size:24px">月報（' + formatMonthLabel(month) + "）</h1>"
     + '<div class="stack">'
-    + '<p class="data-note" style="margin:0">' + formatMonthLabel(month) + "：データが " + rep.daysWithData + " 日分あります"
-    + (rep.daysWithData === 0 ? "（この月の票はまだ保存されていません）" : "") + "</p>";
+    + '<p class="data-note" style="margin:0">' + formatMonthLabel(month) + "：" + rep.daysWithData + "日分保存済"
+    + (rep.daysWithData === 0 ? "（当月未保存）" : "") + "</p>";
 
-  h += '<section class="panel"><h2>月合計と前月・前年の比較</h2><div class="table-scroll">'
+  h += '<section class="panel"><h2>月合計・前月／前年比較</h2><div class="table-scroll">'
     + '<table class="plain"><thead><tr><th scope="col" class="lbl">項目</th>'
     + '<th scope="col" class="num">今月（' + formatMonthLabel(month) + "）</th>"
     + '<th scope="col" class="num">前月（' + formatMonthLabel(rep.prevMonth.month) + "）</th>"
-    + '<th scope="col" class="num">前月との差</th>'
+    + '<th scope="col" class="num">前月差</th>'
     + '<th scope="col" class="num">前年同月（' + formatMonthLabel(rep.prevYearMonth) + "）</th>"
-    + '<th scope="col" class="num">前年との差</th></tr></thead><tbody>';
+    + '<th scope="col" class="num">前年差</th></tr></thead><tbody>';
   REPORT_METRICS.forEach(function (mt) {
     var cur = rep.totals[mt.key];
     var pyv = rep.prevYearTotals ? rep.prevYearTotals[mt.key] : null;
     h += '<tr><th scope="row" class="lbl">' + esc(mt.label) + "</th>"
       + '<td class="num bold">' + cur + "</td>"
-      + '<td class="num">' + (prevMissing ? '<span class="dim">データなし</span>' : rep.prevMonth.totals[mt.key]) + "</td>"
-      + '<td class="num">' + diffHtml(cur, prevMissing ? null : rep.prevMonth.totals[mt.key], "データなし") + "</td>"
+      + '<td class="num">' + (prevMissing ? '<span class="dim">無</span>' : rep.prevMonth.totals[mt.key]) + "</td>"
+      + '<td class="num">' + diffHtml(cur, prevMissing ? null : rep.prevMonth.totals[mt.key], "無") + "</td>"
       + '<td class="num">' + (pyv === null ? '<span class="dim">未入力</span>' : pyv) + "</td>"
       + '<td class="num">' + diffHtml(cur, pyv, "未入力") + "</td></tr>";
   });
   h += '</tbody></table></div>'
-    + '<p class="foot-note">差は ▲（青）＝相手より増えた、▼（赤）＝相手より減った、という増減の向きだけを示します（残の増減など、良い・悪いの判定ではありません）。前月の票が無い月は「データなし」、前年の数字が未入力の項目は「未入力」と表示されます。</p></section>';
+    + '<p class="foot-note">差：▲（青）＝増、▼（赤）＝減。増減方向のみ表示（良否判定なし）。前月票なしは「無」、前年未入力は「未入力」。</p></section>';
 
   h += '<section class="panel"><h2>日別一覧</h2><div class="table-scroll">'
     + '<table class="plain"><thead><tr><th scope="col" class="lbl">日付</th><th scope="col" class="lbl">曜日</th>'
-    + '<th scope="col" class="num">入の部合計</th><th scope="col" class="num">出の部合計</th>'
-    + '<th scope="col" class="num">残の部合計</th><th scope="col" class="num">残・窓交付 不在留置</th>'
+    + '<th scope="col" class="num">入合計</th><th scope="col" class="num">出合計</th>'
+    + '<th scope="col" class="num">残合計</th><th scope="col" class="num">残・窓交付 不在留置</th>'
     + '<th scope="col" class="num">特別送達</th></tr></thead><tbody>';
   rep.daily.forEach(function (d) {
     h += "<tr" + (d.hasData ? "" : ' class="no-data"') + ">"
@@ -1002,20 +1035,20 @@ function reportViewHtml() {
     + '<td class="num">' + rep.totals.inTotal + '</td><td class="num">' + rep.totals.outTotal + "</td>"
     + '<td class="num">' + rep.totals.zanTotal + '</td><td class="num">' + rep.totals.zanFuzai + "</td>"
     + '<td class="num">' + rep.totals.tokubetsu + "</td></tr></tfoot></table></div>"
-    + '<p class="foot-note">票が無い日は「―」で、月合計には入りません。特別送達は、その日に窓口で交付された分（出の部・不在留置の別計）だけを数えています。残の別計は、午前から午後や翌日へ引き継がれるたびに同じ郵便物が繰り返し現れるため、件数には数えません。</p></section>';
+    + '<p class="foot-note">票なし日は「―」、月合計対象外。特別送達は当日窓交付分（出・不在留置の別計）のみ計上。残別計は引継の都度重複するため対象外。</p></section>';
 
   if (rep.daysWithData > 0) {
     var maxZan = 0;
     rep.daily.forEach(function (d) { if (d.hasData && d.zanTotal > maxZan) maxZan = d.zanTotal; });
-    var aria = "日別の残の部合計の棒グラフ。" + rep.daily.filter(function (d) { return d.hasData; })
-      .map(function (d) { return d.day + "日は" + d.zanTotal + "件"; }).join("、");
+    var aria = "日別残合計グラフ。" + rep.daily.filter(function (d) { return d.hasData; })
+      .map(function (d) { return d.day + "日 " + d.zanTotal + "件"; }).join("、");
     h += '<section class="panel report-chart"><div class="panel-body">'
-      + '<h2 style="margin:0;font-size:18px">日別の残の数（補助グラフ）</h2>'
-      + '<p class="small dim" style="margin:2px 0 0">日ごとの残の部合計です。数字は上の日別一覧表が正式な記録で、このグラフは増減の向きを見るための補助です。</p>'
+      + '<h2 style="margin:0;font-size:18px">日別残数（補助）</h2>'
+      + '<p class="small dim" style="margin:2px 0 0">日別残合計。正式記録は上表、本図は増減確認用。</p>'
       + '<div role="img" aria-label="' + esc(aria) + '"><div class="chart">';
     rep.daily.forEach(function (d) {
       var heightPct = d.hasData && maxZan > 0 ? Math.max(1, Math.round(d.zanTotal / maxZan * 88)) : 0;
-      h += '<div class="bar-wrap" title="' + d.day + "日：" + (d.hasData ? d.zanTotal + "件" : "データなし") + '">'
+      h += '<div class="bar-wrap" title="' + d.day + "日：" + (d.hasData ? d.zanTotal + "件" : "無") + '">'
         + '<span class="bar-val">' + (d.hasData ? d.zanTotal : "") + "</span>"
         + '<div class="bar" style="height:' + heightPct + '%"></div></div>';
     });
@@ -1025,8 +1058,8 @@ function reportViewHtml() {
   }
 
   h += '<section class="panel no-print"><div class="panel-body">'
-    + '<h2 style="margin:0;font-size:18px">前年同月（' + formatMonthLabel(rep.prevYearMonth) + "）の月合計を入力</h2>"
-    + '<p class="small dim" style="margin:2px 0 0;line-height:1.7">去年の紙の票から月合計だけを写してください。保存すると、上の比較表に前年の数字と差が並びます。空欄の項目は比較に出ません。全て空欄で保存すると、その月の前年入力を取り消します。</p>'
+    + '<h2 style="margin:0;font-size:18px">前年同月（' + formatMonthLabel(rep.prevYearMonth) + "） 月合計入力</h2>"
+    + '<p class="small dim" style="margin:2px 0 0;line-height:1.7">前年の紙票から月合計を転記。保存後、比較表に表示。空欄は比較対象外。全空欄保存で当該月の前年入力を取消。</p>'
     + '<div class="prev-year-grid">';
   REPORT_METRICS.forEach(function (mt) {
     var v = rep.prevYearTotals ? rep.prevYearTotals[mt.key] : null;
@@ -1035,33 +1068,27 @@ function reportViewHtml() {
       + '" aria-label="前年同月の' + esc(mt.label) + '" value="' + (v === null || v === undefined ? "" : v) + '"></label>';
   });
   h += '</div><div class="row-flex" style="margin-top:12px">'
-    + '<button type="button" class="btn btn-black" data-action="save-prev-year" style="padding:6px 16px">前年の数字を保存する</button>'
+    + '<button type="button" class="btn btn-black" data-action="save-prev-year" style="padding:6px 16px"><span class="btn-icon" aria-hidden="true">💾</span>前年数値 保存</button>'
     + (prevYearStatus ? '<span class="small bold" style="color:#1e7a34" aria-live="polite">' + esc(prevYearStatus) + "</span>" : "")
     + (prevYearError ? '<span class="small bold" style="color:#c0271d" role="alert">' + esc(prevYearError) + "</span>" : "")
     + "</div></div></section>";
 
-  h += '<details class="help plain"><summary>この画面の説明（タップで開く）</summary>'
-    + '<p class="dim">月次レポートは、保存済みの日々の票だけから自動で集計した数字の表です。入の部合計・出の部合計・残の部合計は、その日の票の合計行（1日の全行の合計）と同じ数え方で、グレー指定（入力しない）マスは数えません。「残・窓交付 不在留置」は残の部のうち窓交付・不在留置の列の合計です。前月比較は、保存されている前月の票の月合計との差です。前年比較は、去年の紙の票の月合計を上の入力欄に写して保存した数字との差で、月ごとに保存されます。印刷ボタンでは、このレポートがA4で読める形で印刷されます（入力欄は印刷されません）。数字はこのブラウザの中に保存されているので、別のPCや別のブラウザではこのレポートは空になります。バックアップは出入票の画面から書き出せます。</p></details>';
+  h += '<details class="help plain"><summary>説明</summary>'
+    + '<p class="dim">保存済日票から自動集計。入・出・残合計は日票合計行と同一算定、灰色欄は除外。「残・窓交付 不在留置」＝残の窓交付・不在留置列合計。前月差＝保存済前月票の月合計との差。前年差＝前年紙票の月合計（上欄入力・月別保存）との差。印刷はA4形式（入力欄除く）。数値は本ブラウザ内保存のため、別PC・別ブラウザでは空。バックアップ書出は出入票画面。</p></details>';
   h += "</div></div>";
   return h;
 }
 /* ---------------- 描画と操作 ---------------- */
 var appEl = document.getElementById("app");
 function render() {
-  var tabs = '<div class="tabs no-print" role="group" aria-label="画面切り替え">'
-    + [["sheet","出入票"],["summary","午前・午後まとめ"],["report","月次レポート"]].map(function (t) {
+  var tabs = '<div class="tabs no-print" role="group" aria-label="画面切替">'
+    + [["sheet","📋","出入票"],["summary","☀️🌙","午前・午後集計"],["report","📊","月報"]].map(function (t) {
         return '<button type="button" data-action="tab" data-view="' + t[0] + '" aria-pressed="'
-          + (view === t[0]) + '">' + t[1] + "</button>";
+          + (view === t[0]) + '"><span class="btn-icon" aria-hidden="true">' + t[1] + "</span>" + t[2] + "</button>";
       }).join("") + "</div>";
   var body = view === "report" ? reportViewHtml()
     : view === "summary" ? summaryViewHtml() : sheetViewHtml();
-  if (view === "sheet" && rotated) {
-    appEl.innerHTML = tabs + '<div class="rotated-stage"><div class="rotated-box">' + body + "</div></div>";
-    document.body.style.overflow = "hidden";
-  } else {
-    appEl.innerHTML = tabs + "<main>" + body + "</main>";
-    document.body.style.overflow = "";
-  }
+  appEl.innerHTML = tabs + "<main>" + body + "</main>";
   applyHighlight();
   applyFit();
 }
@@ -1071,6 +1098,8 @@ function applyFit() {
   var box = appEl.querySelector(".sheet-scroll");
   var table = appEl.querySelector(".sheet-table");
   if (!box || !table) return;
+  /* 全体表示では高さ制限も外し、表全体が見えるようにする */
+  box.style.maxHeight = fitMode ? "none" : "";
   if (!fitMode) { table.style.zoom = ""; return; }
   table.style.zoom = "";
   var tableWidth = table.offsetWidth;
@@ -1081,34 +1110,27 @@ function applyFit() {
 }
 window.addEventListener("resize", applyFit);
 function applyHighlight() {
+  /* 選択中のセルだけを示す。行・列全体の十字表示はしない。 */
   var i, els;
-  els = appEl.querySelectorAll(".hl-cross,.hl-active,.hl-head,.hl-rowlabel");
-  for (i = 0; i < els.length; i++) els[i].classList.remove("hl-cross", "hl-active", "hl-head", "hl-rowlabel");
+  els = appEl.querySelectorAll(".hl-active");
+  for (i = 0; i < els.length; i++) els[i].classList.remove("hl-active");
   if (!activeCell || view !== "sheet") return;
-  els = appEl.querySelectorAll("thead th[data-a]");
-  for (i = 0; i < els.length; i++) {
-    var a = Number(els[i].getAttribute("data-a")), b = Number(els[i].getAttribute("data-b"));
-    if (a >= 1 && activeCell.c >= a && activeCell.c <= b) els[i].classList.add("hl-head");
-  }
-  els = appEl.querySelectorAll("[data-rowlabel]");
-  for (i = 0; i < els.length; i++) {
-    if (Number(els[i].getAttribute("data-rowlabel")) === activeCell.r) els[i].classList.add("hl-rowlabel");
-  }
   els = appEl.querySelectorAll("td[data-r], .designate-btn[data-r]");
   for (i = 0; i < els.length; i++) {
     var r = Number(els[i].getAttribute("data-r"));
     var c = Number(els[i].getAttribute("data-c"));
     var cend = Number(els[i].getAttribute("data-cend") || c);
-    var inCol = activeCell.c >= c && activeCell.c <= cend;
-    if (r === activeCell.r && inCol) els[i].classList.add("hl-active");
-    else if (r === activeCell.r || inCol) els[i].classList.add("hl-cross");
+    if (r === activeCell.r && activeCell.c >= c && activeCell.c <= cend) {
+      els[i].classList.add("hl-active");
+    }
   }
 }
 function selectCell(r, c, label) {
   activeCell = { r: r, c: c, label: label || ROWS[r] || "" };
-  var bar = appEl.querySelector(".position-bar");
-  if (bar) {
-    bar.innerHTML = "<p>" + esc(activeCell.label) + '<span class="x">×</span>' + esc(colPath(c)) + "</p>";
+  var labelEl = appEl.querySelector("[data-pos-label]");
+  if (labelEl) {
+    labelEl.className = "";
+    labelEl.innerHTML = esc(activeCell.label) + '<span class="x">×</span>' + esc(colPath(c));
   }
   applyHighlight();
 }
@@ -1164,9 +1186,12 @@ function updateComputed() {
   var saveEl = appEl.querySelector("[data-save-state]");
   if (saveEl) {
     saveEl.innerHTML = storageOk
-      ? "保存済み（このブラウザ）"
-      : '<span class="bold" style="color:#c0271d">このブラウザに保存できません。入力はこの画面に残っています</span>';
+      ? "保存済"
+      : '<span class="bold" style="color:#c0271d">保存不可：入力は画面上に保持</span>';
   }
+  var posStatus = appEl.querySelector("[data-pos-status]");
+  if (posStatus) posStatus.innerHTML = statusChipsHtml(calc);
+
 }
 function setNumber(map, key, raw) {
   if (String(raw).trim() === "") { delete map[key]; return; }
@@ -1178,8 +1203,9 @@ function setNumber(map, key, raw) {
 function gotoDate(d) {
   date = d;
   notice = null;
-  confirmClearAll = false;
   pendingImport = null;
+  pendingAction = null;
+  designateMode = false; /* 日付を変えたら灰色欄指定モードは自動解除 */
   openSheet(date);
   render();
 }
@@ -1201,7 +1227,7 @@ function exportBackup() {
   a.click();
   a.remove();
   setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-  notice = "バックアップを書き出しました（" + Object.keys(data.sheets).length + "日分の票）";
+  notice = "バックアップ書出済（" + Object.keys(data.sheets).length + "日分）";
   render();
 }
 
@@ -1217,8 +1243,8 @@ appEl.addEventListener("input", function (e) {
   updateComputed();
 });
 /* 数字のマスを選んだ状態でホイールを回すと、ブラウザは画面のスクロールではなく
-   数字の増減をしてしまう。数字は変えず、回した分だけ画面（横向き表示中はその枠、
-   Shift併用時は表の横方向）をスクロールさせる。 */
+   数字の増減をしてしまう。数字は変えず、回した分だけ画面（Shift併用時は
+   表の横方向）をスクロールさせる。 */
 appEl.addEventListener("wheel", function (e) {
   var t = e.target;
   if (!t || t.tagName !== "INPUT" || t.type !== "number") return;
@@ -1251,6 +1277,93 @@ appEl.addEventListener("focusin", function (e) {
     var r = Number(t.getAttribute("data-r")), c = Number(t.getAttribute("data-c"));
     if (!isNaN(r) && !isNaN(c) && r < 29) selectCell(r, c);
   }
+  /* 数字の欄を選んだら全選択（そのまま打てば上書きになる） */
+  if (t.getAttribute && (t.getAttribute("data-cellinput") || t.getAttribute("data-subinput"))) {
+    setTimeout(function () {
+      if (document.activeElement === t && t.select) t.select();
+    }, 0);
+  }
+});
+/* ---------------- 入力欄の移動（Enter・矢印・警告からの移動） ---------------- */
+function mainInputs() {
+  return Array.prototype.slice.call(appEl.querySelectorAll("[data-cellinput]"));
+}
+function inputAt(r, c, sub) {
+  return appEl.querySelector(sub
+    ? '[data-subinput="' + r + ":" + c + '"]'
+    : '[data-cellinput="' + r + ":" + c + '"]');
+}
+function focusInput(el) {
+  if (!el) return false;
+  el.focus({ preventScroll: true });
+  var td = el.closest ? el.closest("td") : null;
+  if (td && td.scrollIntoView) {
+    td.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+  return true;
+}
+function jumpToCell(r, c, sub) {
+  var el = inputAt(r, c, sub) || inputAt(r, c, false);
+  if (!el) {
+    /* その欄が灰色なら、同じ行の最初の入力可欄へ */
+    var inputs = mainInputs();
+    for (var i = 0; i < inputs.length; i++) {
+      if (Number(inputs[i].getAttribute("data-r")) === r) { el = inputs[i]; break; }
+    }
+  }
+  if (el) {
+    focusInput(el);
+    var td = el.closest ? el.closest("td") : null;
+    if (td && td.scrollIntoView) td.scrollIntoView({ block: "center", inline: "nearest" });
+  } else {
+    selectCell(r, c);
+  }
+}
+appEl.addEventListener("keydown", function (e) {
+  var t = e.target;
+  if (!t.getAttribute) return;
+  var isMain = !!t.getAttribute("data-cellinput");
+  var isSub = !!t.getAttribute("data-subinput");
+  if (!isMain && !isSub) return;
+  var r = Number(t.getAttribute("data-r")), c = Number(t.getAttribute("data-c"));
+  var inputs = mainInputs(), i, el = null;
+  if (e.key === "Enter") {
+    /* Enter＝右横の次の入力可欄へ。行末では次の行の先頭へ（DOM順＝行順）。
+       特送別計欄からは同じ欄の主数へ。Shift＋Enter＝逆順。 */
+    e.preventDefault();
+    if (isSub && !e.shiftKey) { focusInput(inputAt(r, c, false)); return; }
+    var idx = -1;
+    for (i = 0; i < inputs.length; i++) {
+      var ir = Number(inputs[i].getAttribute("data-r"));
+      var ic = Number(inputs[i].getAttribute("data-c"));
+      if (ir === r && ic === c) { idx = i; break; }
+    }
+    if (idx < 0) return;
+    el = inputs[idx + (e.shiftKey ? -1 : 1)];
+    if (el) focusInput(el);
+    return;
+  }
+  if (e.key === "ArrowUp" || e.key === "ArrowDown" || e.key === "ArrowLeft" || e.key === "ArrowRight") {
+    /* 左右は文字カーソルが端にある時だけ欄移動（数字の途中編集を邪魔しない） */
+    if (e.key === "ArrowLeft" && t.selectionStart !== null && t.selectionStart !== undefined && t.selectionStart > 0) return;
+    if (e.key === "ArrowRight" && t.selectionEnd !== null && t.selectionEnd !== undefined
+        && t.selectionEnd < String(t.value).length) return;
+    e.preventDefault();
+    if (e.key === "ArrowDown" && isSub) { focusInput(inputAt(r, c, false)); return; }
+    if (e.key === "ArrowUp" && isMain && SUB_COLS[c] && inputAt(r, c, true)) {
+      focusInput(inputAt(r, c, true)); return;
+    }
+    var dr = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+    var dc = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    var nr = r + dr, nc = c + dc, guard = 0;
+    while (nr >= 0 && nr < 29 && nc >= 1 && nc <= 53 && guard < 60) {
+      if (nr !== 7) {
+        el = inputAt(nr, nc, false);
+        if (el) { focusInput(el); return; }
+      }
+      nr += dr; nc += dc; guard++;
+    }
+  }
 });
 appEl.addEventListener("change", function (e) {
   var t = e.target;
@@ -1270,25 +1383,158 @@ appEl.addEventListener("change", function (e) {
       try {
         var parsed = JSON.parse(String(reader.result));
         if (!parsed || typeof parsed !== "object" || !parsed.sheets || typeof parsed.sheets !== "object") {
-          notice = "このファイルは出入票のバックアップではないようです。読み込みませんでした。";
+          notice = "出入票バックアップではないため、読込中止。";
           pendingImport = null;
         } else {
           pendingImport = sanitizeData(parsed);
           notice = null;
         }
       } catch (err) {
-        notice = "ファイルを読み取れませんでした。バックアップのJSONファイルを選んでください。";
+        notice = "読取失敗。バックアップJSONを選択してください。";
         pendingImport = null;
       }
       render();
     };
     reader.onerror = function () {
-      notice = "ファイルを読み取れませんでした。もう一度お試しください。";
+      notice = "読取失敗。再試行してください。";
       render();
     };
     reader.readAsText(file);
   }
 });
+/* ---------------- 確認付き操作（誤操作防止） ---------------- */
+function doToggleGrey(key, r, c) {
+  var grey = greySet();
+  var wasGrey = !!grey[key];
+  if (wasGrey) delete grey[key]; else grey[key] = true;
+  data.greyKeys = Object.keys(grey);
+  if (!wasGrey) {
+    var sheet = ensureSheet(date);
+    delete sheet.values[key];
+    delete sheet.subValues[key];
+  }
+  saveData();
+  selectCell(r, c);
+  render();
+}
+function requestToggleGrey(btn) {
+  var key = btn.getAttribute("data-key");
+  var r = Number(btn.getAttribute("data-r")), c = Number(btn.getAttribute("data-c"));
+  var grey = greySet();
+  if (!grey[key]) {
+    var sheet = sheetOf(date);
+    var curVal = sheet.values[key] || 0, curSub = sheet.subValues[key] || 0;
+    var otherDays = 0;
+    Object.keys(data.sheets).forEach(function (d) {
+      if (d === date) return;
+      var s = data.sheets[d];
+      if ((s.values[key] || 0) > 0 || (s.subValues[key] || 0) > 0) otherDays++;
+    });
+    if (curVal > 0 || curSub > 0 || otherDays > 0) {
+      var parts = [];
+      if (curVal > 0) parts.push("当日の数値 " + curVal + " が消えます");
+      if (curSub > 0) parts.push("当日の特送別計 " + curSub + " が消えます");
+      if (otherDays > 0) parts.push("他 " + otherDays + " 日分の数値も集計から外れます");
+      pendingAction = {
+        kind: "grey", key: key, r: r, c: c,
+        message: (r + 1) + "行目（" + ROWS[r] + "）×" + colPath(c) + " を灰色（入力不可）にしますか？"
+          + parts.join("。") + "。灰色欄指定は全日付共通です。",
+        confirmLabel: "灰色にする"
+      };
+      render();
+      return;
+    }
+  }
+  doToggleGrey(key, r, c);
+}
+function doCarryPrev() {
+  var prevDate = shiftDate(date, -1);
+  var prev = data.sheets[prevDate];
+  var grey = greySet();
+  var destKey = "0:" + CARRY_DEST_COL;
+  var copied = zanGrandTotal(prev.values, grey);
+  ensureSheet(date).values[destKey] = copied;
+  saveData();
+  notice = "前日（" + prevDate + "）残合計" + copied + "件を「前日繰越持ち戻り」へ複写済。";
+  render();
+}
+function requestCarryPrev() {
+  var prevDate = shiftDate(date, -1);
+  var prev = data.sheets[prevDate];
+  if (!prev) {
+    notice = "前日（" + prevDate + "）の票なし。先に前日票を入力してください。";
+    render(); return;
+  }
+  var grey = greySet();
+  var destKey = "0:" + CARRY_DEST_COL;
+  var copied = grey[destKey] ? 0 : zanGrandTotal(prev.values, grey);
+  if (copied === 0) {
+    notice = grey[destKey]
+      ? "「前日繰越持ち戻り」が入力不可欄のため繰越不可。欄指定を解除してください。"
+      : "前日（" + prevDate + "）の票に残入力なし。";
+    render(); return;
+  }
+  var existing = sheetOf(date).values[destKey] || 0;
+  if (existing > 0 && existing !== copied) {
+    pendingAction = {
+      kind: "carry-prev",
+      message: "「前日繰越持ち戻り」には既に " + existing + " が入っています。前日残合計 " + copied + " で上書きしますか？",
+      confirmLabel: "上書きする"
+    };
+    render(); return;
+  }
+  doCarryPrev();
+}
+function doCarryNext() {
+  var grey = greySet();
+  var destKey = "0:" + CARRY_DEST_COL;
+  var copied = zanGrandTotal(data.sheets[date].values, grey);
+  var nextDate = shiftDate(date, 1);
+  ensureSheet(nextDate).values[destKey] = copied;
+  saveData();
+  var nd = new Date(nextDate + "T00:00:00");
+  notice = (nd.getMonth() + 1) + "月" + nd.getDate() + "日 前日繰越へ" + copied + "件繰越済。";
+  render();
+}
+function requestCarryNext() {
+  var cur = data.sheets[date];
+  if (!cur) {
+    notice = "当日（" + date + "）の票なし。先に当日票を入力してください。";
+    render(); return;
+  }
+  var grey = greySet();
+  var destKey = "0:" + CARRY_DEST_COL;
+  var copied = grey[destKey] ? 0 : zanGrandTotal(cur.values, grey);
+  if (copied === 0) {
+    notice = grey[destKey]
+      ? "翌日の「前日繰越持ち戻り」が入力不可欄のため繰越不可。欄指定を解除してください。"
+      : "当日票に残入力なし。";
+    render(); return;
+  }
+  var nextDate = shiftDate(date, 1);
+  var existing = sheetOf(nextDate).values[destKey] || 0;
+  if (existing > 0 && existing !== copied) {
+    var nd = new Date(nextDate + "T00:00:00");
+    pendingAction = {
+      kind: "carry-next",
+      message: (nd.getMonth() + 1) + "月" + nd.getDate() + "日の「前日繰越持ち戻り」には既に "
+        + existing + " が入っています。当日残合計 " + copied + " で上書きしますか？",
+      confirmLabel: "上書きする"
+    };
+    render(); return;
+  }
+  doCarryNext();
+}
+function executePending() {
+  var p = pendingAction;
+  pendingAction = null;
+  if (!p) { render(); return; }
+  if (p.kind === "grey") doToggleGrey(p.key, p.r, p.c);
+  else if (p.kind === "carry-prev") doCarryPrev();
+  else if (p.kind === "carry-next") doCarryNext();
+  else if (p.kind === "print") { render(); window.print(); }
+  else render();
+}
 appEl.addEventListener("click", function (e) {
   var td = e.target.closest ? e.target.closest("td[data-r]") : null;
   if (td && view === "sheet" && !e.target.closest("button")) {
@@ -1301,6 +1547,7 @@ appEl.addEventListener("click", function (e) {
   var action = btn.getAttribute("data-action");
   if (action === "tab") {
     view = btn.getAttribute("data-view");
+    pendingAction = null;
     if (view === "sheet") { notice = null; openSheet(date); }
     render();
   } else if (action === "prev-day") {
@@ -1311,87 +1558,44 @@ appEl.addEventListener("click", function (e) {
     month = shiftMonth(month, -1); prevYearStatus = null; prevYearError = null; render();
   } else if (action === "next-month") {
     month = shiftMonth(month, 1); prevYearStatus = null; prevYearError = null; render();
+  } else if (action === "today") {
+    gotoDate(toDateString(new Date()));
+  } else if (action === "jump-row") {
+    jumpToCell(Number(btn.getAttribute("data-row")), 1, false);
+  } else if (action === "jump-cell") {
+    jumpToCell(Number(btn.getAttribute("data-row")), Number(btn.getAttribute("data-col")), !!btn.getAttribute("data-sub"));
+  } else if (action === "confirm-pending") {
+    executePending();
+  } else if (action === "cancel-pending") {
+    pendingAction = null;
+    render();
   } else if (action === "print") {
+    if (view === "sheet") {
+      var calc = sheetCalc(date);
+      var badCount = calc.mismatches.length + calc.subMismatches.length + (calc.carryMismatch ? 1 : 0);
+      if (badCount > 0) {
+        pendingAction = {
+          kind: "print",
+          message: "不一致が " + badCount + " 件あります（上の警告参照）。このまま印刷しますか？",
+          confirmLabel: "このまま印刷"
+        };
+        render();
+        return;
+      }
+    }
     window.print();
   } else if (action === "toggle-designate") {
     designateMode = !designateMode;
-    render();
-  } else if (action === "toggle-rotated") {
-    rotated = !rotated;
     render();
   } else if (action === "toggle-fit") {
     fitMode = !fitMode;
     render();
   } else if (action === "toggle-grey") {
-    var key = btn.getAttribute("data-key");
-    var grey = greySet();
-    var wasGrey = !!grey[key];
-    if (wasGrey) delete grey[key]; else grey[key] = true;
-    data.greyKeys = Object.keys(grey);
-    if (!wasGrey) {
-      var sheet = ensureSheet(date);
-      delete sheet.values[key];
-      delete sheet.subValues[key];
-    }
-    saveData();
-    selectCell(Number(btn.getAttribute("data-r")), Number(btn.getAttribute("data-c")));
-    render();
+    requestToggleGrey(btn);
   } else if (action === "carry-prev") {
-    var prevDate = shiftDate(date, -1);
-    var prev = data.sheets[prevDate];
-    if (!prev) {
-      notice = "前日（" + prevDate + "）の票がまだありません。先に前日の票を入力してください。";
-    } else {
-      var grey2 = greySet();
-      var destKey = "0:" + CARRY_DEST_COL;
-      var copied = grey2[destKey] ? 0 : zanGrandTotal(prev.values, grey2);
-      if (copied === 0) {
-        notice = grey2[destKey]
-          ? "「前日繰越持ち戻り」のセルが「入力しないマス」に指定されているため、繰り越せませんでした。マス指定を外してください。"
-          : "前日（" + prevDate + "）の票に「残の部」の入力がありませんでした。";
-      } else {
-        ensureSheet(date).values[destKey] = copied;
-        saveData();
-        notice = "前日（" + prevDate + "）の残の部合計 " + copied + " 件を「前日繰越持ち戻り」にコピーしました。";
-      }
-    }
-    render();
+    requestCarryPrev();
   } else if (action === "carry-next") {
-    var cur = data.sheets[date];
-    if (!cur) {
-      notice = "この日（" + date + "）の票がまだありません。先にこの日の票を入力してください。";
-    } else {
-      var grey3 = greySet();
-      var destKey2 = "0:" + CARRY_DEST_COL;
-      var copied2 = grey3[destKey2] ? 0 : zanGrandTotal(cur.values, grey3);
-      if (copied2 === 0) {
-        notice = grey3[destKey2]
-          ? "翌日の「前日繰越持ち戻り」のセルが「入力しないマス」に指定されているため、繰り越せませんでした。マス指定を外してください。"
-          : "この日の票に「残の部」の入力がありませんでした。";
-      } else {
-        var nextDate = shiftDate(date, 1);
-        ensureSheet(nextDate).values[destKey2] = copied2;
-        saveData();
-        var nd = new Date(nextDate + "T00:00:00");
-        notice = (nd.getMonth() + 1) + "月" + nd.getDate() + "日の前日繰越へ " + copied2 + "件を繰り越しました。";
-      }
-    }
-    render();
-  } else if (action === "ask-clear-all") {
-    confirmClearAll = !confirmClearAll;
-    render();
-  } else if (action === "cancel-clear-all") {
-    confirmClearAll = false;
-    render();
-  } else if (action === "clear-all") {
-    var clearedDays = Object.keys(data.sheets).length;
-    data.sheets = {};
-    saveData();
-    confirmClearAll = false;
-    notice = clearedDays > 0
-      ? "全ての日（" + clearedDays + "日分）の数字を消しました。まっさらな状態です。"
-      : "数字は入っていませんでした。まっさらな状態です。";
-    render();
+    requestCarryNext();
   } else if (action === "export-backup") {
     exportBackup();
   } else if (action === "import-backup") {
@@ -1402,7 +1606,7 @@ appEl.addEventListener("click", function (e) {
       data = pendingImport;
       pendingImport = null;
       saveData();
-      notice = "バックアップを読み込みました（" + Object.keys(data.sheets).length + "日分の票）。";
+      notice = "バックアップ読込済（" + Object.keys(data.sheets).length + "日分）。";
       openSheet(date);
     }
     render();
@@ -1417,7 +1621,7 @@ appEl.addEventListener("click", function (e) {
       if (raw === "") { totals[mt.key] = null; return; }
       var n = parseInt(raw, 10);
       if (isNaN(n) || n < 0) {
-        prevYearError = mt.label + "は0以上の数字で入力してください";
+        prevYearError = mt.label + "は0以上の数値を入力";
         valid = false;
         return;
       }
@@ -1430,7 +1634,7 @@ appEl.addEventListener("click", function (e) {
     else data.prevYear[prevYearMonth] = totals;
     saveData();
     prevYearError = null;
-    prevYearStatus = "保存しました";
+    prevYearStatus = "保存済";
     render();
   }
 });
