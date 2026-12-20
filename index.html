@@ -87,7 +87,7 @@
   .position-bar .placeholder { font-size: 14px; font-weight: 700; color: #cfcfcf; }
   @media (min-width: 640px) { .position-bar .placeholder { font-size: 16px; } }
 
-  .sheet-scroll { margin-top: 8px; overflow-x: auto; overscroll-behavior: contain; border: 2px solid #000; border-radius: 18px; box-shadow: 0 10px 28px rgba(0,0,0,.1); }
+  .sheet-scroll { margin-top: 8px; overflow-x: auto; overscroll-behavior-x: contain; overscroll-behavior-y: auto; border: 2px solid #000; border-radius: 18px; box-shadow: 0 10px 28px rgba(0,0,0,.1); }
   .sheet-table { table-layout: fixed; width: 3104px; min-width: 3104px; max-width: 3104px; border-collapse: collapse; }
   .sheet-table th, .sheet-table td { overflow: hidden; min-width: 0; border: 1px solid #000; text-align: center; vertical-align: middle; padding: 0; }
   .sheet-table thead th { position: sticky; z-index: 20; font-weight: 700; padding: 0 2px; }
@@ -209,7 +209,7 @@
     .rotated-stage { position: static !important; overflow: visible !important; }
     .rotated-box { transform: none !important; width: auto !important; height: auto !important; overflow: visible !important; padding: 0 !important; }
     .sheet-scroll { overflow: visible !important; max-height: none !important; border-radius: 0 !important; box-shadow: none !important; }
-    .sheet-table { font-size: 9px; zoom: 0.488; }
+    .sheet-table { font-size: 9px; zoom: 0.488 !important; }
     .sheet-table th { position: static !important; box-shadow: none !important; }
     .monthly-report table { font-size: 11px; }
     .monthly-report .panel { box-shadow: none !important; }
@@ -483,6 +483,7 @@ var date = toDateString(new Date());
 var month = date.slice(0, 7);
 var designateMode = false;
 var rotated = false;
+var fitMode = false;
 var activeCell = null;
 var notice = null;
 var confirmClearAll = false;
@@ -750,9 +751,9 @@ function sheetTableHtml(calc) {
     + "グレーのマスは使わないマスです。「マス指定モード」でマスをタップすると「入力できる／入力できない（グレー）」を切り替えられます（指定は全ての日付に共通で自動保存されます）。各行の合計セルも同じモードで「使う／使わない」を選べます。使わない合計セルはグレーになって数字が表示されませんが、計算には影響しません。"
     + "監査チェックは各行の「入 ＝ 出（差立＋配達＋窓交付）＋残」が対象で、入の部が空なのに出の部・残の部に数字が入っている行も不一致として警告します。「締めOK」は、入の部に1件以上の数字が入っていて、全行が一致し、前日繰越チェックも一致し、特別送達の別計が主数を超えていないときだけ表示されます。"
     + "前日繰越は、前日の票がある日に限り「前日繰越持ち戻り」に入った数と前日の残の部合計を比べ、合わない場合は警告が出て前日繰越の行が赤くなります。繰り越しは設定不要で完全自動です。前日の残の合計（窓交付分も含む全合計）が、翌日の票を開いたときに「前日繰越持ち戻り」のセルへ、セルが空のときだけ自動で入ります。青い「前日の残を繰り越す」とオレンジの「残数を翌日へ繰り越す」は手動の繰り越しで、数字が入っていても上書きします。"
-    + "セルを選ぶと、その行と列がうっすら黄色くハイライトされ、見出しと行名は濃い黄色になります。表の上の黒いバー（現在地バー）には「行名 × 列の項目名」が大きく表示されます。"
+    + "セルを選ぶと、その行と列がうっすら黄色くハイライトされ、見出しと行名は濃い黄色になります。表の上の黒いバー（現在地バー）には「行名 × 列の項目名」が大きく表示されます。マウスのホイールでは数字は変わらず、画面が上下にスクロールします（Shiftキーを押しながらホイールを回すと表が左右に動きます）。"
     + "窓交付・不在留置のセル（出の部と残の部）は2段入力で、上段の小さい「特」の欄に特別送達の別計（内数）を入力でき、下段が通常の数です。別計は主数の内数なので合計には加算されません。別計が主数より大きい場合はそのマスが赤くなり警告が出て、「締めOK」にはなりません（保存自体は止めません）。"
-    + "「横向き表示」は編集画面全体を90°回転して表示します（スマホの画面回転ロックがオンのとき用です）。"
+    + "「横向き表示」は編集画面全体を90°回転して表示します（スマホの画面回転ロックがオンのとき用です）。「全体表示（画面幅に合わせる）」は表全体が画面の横幅に収まるまで縮小して表示します。全体を見渡して確認するとき用で、数字の入力は「通常表示に戻す」で元の大きさに戻してから行うのがおすすめです（縮小中も入力自体はできます）。印刷の形はどちらの表示でも変わりません。"
     + "このGitHub版では、入力した数字・マス指定・前年比較の手入力はこのブラウザの中に保存され、月次レポートまで残ります。別のPCや別のブラウザとは共有されず、ブラウザの履歴・サイトデータを消すと数字も消えます。大事な区切りでは「バックアップを書き出す」でファイルを保存しておいてください。読み込むと、今の数字はファイルの内容に置き換わります。「全ての日の数字を消す」は全ての日の数字（別計含む）を消してまっさらにします（マス指定などの設定は残ります）。"
     + "</p></details></div>";
   return h;
@@ -791,6 +792,8 @@ function sheetViewHtml() {
     + (designateMode ? "マス指定モードを終わる" : "マス指定モード") + "</button>"
     + '<button type="button" class="btn' + (rotated ? " btn-black" : "") + '" data-action="toggle-rotated" aria-pressed="' + rotated + '">'
     + (rotated ? "縦向き表示に戻す" : "横向き表示") + "</button>"
+    + '<button type="button" class="btn' + (fitMode ? " btn-black" : "") + '" data-action="toggle-fit" aria-pressed="' + fitMode + '">'
+    + (fitMode ? "通常表示に戻す" : "全体表示（画面幅に合わせる）") + "</button>"
     + '<button type="button" class="btn btn-red" data-action="ask-clear-all" aria-expanded="' + confirmClearAll + '">全ての日の数字を消す</button>'
     + '<span class="small dim" data-save-state="1" aria-live="polite">'
     + (storageOk ? "保存済み（このブラウザ）" : '<span class="bold" style="color:#c0271d">このブラウザに保存できません。入力はこの画面に残っています</span>')
@@ -1060,7 +1063,23 @@ function render() {
     document.body.style.overflow = "";
   }
   applyHighlight();
+  applyFit();
 }
+/* 全体表示：表だけを画面幅に収まる倍率まで縮小する（上のボタンや警告は元の大きさ）。
+   印刷時は @media print の zoom が !important で優先されるので印刷の形は変わらない。 */
+function applyFit() {
+  var box = appEl.querySelector(".sheet-scroll");
+  var table = appEl.querySelector(".sheet-table");
+  if (!box || !table) return;
+  if (!fitMode) { table.style.zoom = ""; return; }
+  table.style.zoom = "";
+  var tableWidth = table.offsetWidth;
+  var avail = box.clientWidth;
+  if (!tableWidth || !avail || avail >= tableWidth) { table.style.zoom = ""; return; }
+  var factor = Math.floor((avail / tableWidth) * 1000) / 1000;
+  table.style.zoom = String(factor);
+}
+window.addEventListener("resize", applyFit);
 function applyHighlight() {
   var i, els;
   els = appEl.querySelectorAll(".hl-cross,.hl-active,.hl-head,.hl-rowlabel");
@@ -1197,6 +1216,35 @@ appEl.addEventListener("input", function (e) {
   saveData();
   updateComputed();
 });
+/* 数字のマスを選んだ状態でホイールを回すと、ブラウザは画面のスクロールではなく
+   数字の増減をしてしまう。数字は変えず、回した分だけ画面（横向き表示中はその枠、
+   Shift併用時は表の横方向）をスクロールさせる。 */
+appEl.addEventListener("wheel", function (e) {
+  var t = e.target;
+  if (!t || t.tagName !== "INPUT" || t.type !== "number") return;
+  if (document.activeElement !== t) return;
+  e.preventDefault();
+  var scale = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1;
+  var dx = e.deltaX * scale, dy = e.deltaY * scale;
+  if (e.shiftKey && dx === 0 && dy !== 0) { dx = dy; dy = 0; }
+  var doneX = dx === 0, doneY = dy === 0;
+  var el = t.parentElement;
+  while (el && el !== document.body && (!doneX || !doneY)) {
+    var style = window.getComputedStyle(el);
+    if (!doneX && (style.overflowX === "auto" || style.overflowX === "scroll")
+        && (dx > 0 ? el.scrollLeft < el.scrollWidth - el.clientWidth - 1 : el.scrollLeft > 0)) {
+      el.scrollBy(dx, 0);
+      doneX = true;
+    }
+    if (!doneY && (style.overflowY === "auto" || style.overflowY === "scroll")
+        && (dy > 0 ? el.scrollTop < el.scrollHeight - el.clientHeight - 1 : el.scrollTop > 0)) {
+      el.scrollBy(0, dy);
+      doneY = true;
+    }
+    el = el.parentElement;
+  }
+  if (!doneX || !doneY) window.scrollBy(doneX ? 0 : dx, doneY ? 0 : dy);
+}, { passive: false });
 appEl.addEventListener("focusin", function (e) {
   var t = e.target;
   if (t.getAttribute && t.getAttribute("data-r") !== null && view === "sheet") {
@@ -1270,6 +1318,9 @@ appEl.addEventListener("click", function (e) {
     render();
   } else if (action === "toggle-rotated") {
     rotated = !rotated;
+    render();
+  } else if (action === "toggle-fit") {
+    fitMode = !fitMode;
     render();
   } else if (action === "toggle-grey") {
     var key = btn.getAttribute("data-key");
