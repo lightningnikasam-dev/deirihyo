@@ -49,6 +49,12 @@
   .btn-black { background: #000; color: #fff; }
   .btn-red-fill { border-color: #c0271d; background: #c0271d; color: #fff; }
   .btn-icon { font-size: 1.1em; line-height: 1; margin-right: 3px; vertical-align: -0.12em; }
+  /* 稀な操作（バックアップ）は弱めて、日常のボタンと区別する */
+  .btn-weak { border: 1px solid #b6bcc2; background: #fafafa; color: #5f6368; font-weight: 600; }
+  .btn-weak .btn-icon { opacity: .65; }
+  .btn-weak:hover, .btn-weak:focus-visible { border-color: #5f6368; background: #fff; color: #1a1a1a; }
+  .tool-sep { flex: none; width: 0; height: 20px; margin: 0 2px; border-left: 2px solid #d8d8d8; }
+  @media (max-width: 639px) { .tool-sep { display: none; } }
   .tabs .btn-icon { font-size: 1.1em; margin-right: 3px; }
   @media (max-width: 639px) {
     .tabs button { padding: 2px 4px; }
@@ -69,12 +75,17 @@
   .form-title { flex: none; margin: 0; text-align: center; font-size: 15px; letter-spacing: .03em; white-space: nowrap; }
   @media (min-width: 640px) { .form-title { font-size: 17px; } }
   .date-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 3px; }
-  .form-date-wrap { display: inline-flex; align-items: center; }
-  .form-date { display: inline; margin: 0; font-size: 12px; font-weight: 700; white-space: nowrap; }
-  .rel-badge { display: inline-block; margin-left: 6px; border: 1px solid; border-radius: 999px; padding: 0 7px; font-size: 11px; font-weight: 700; }
+  .form-date-wrap { display: inline-flex; align-items: center; column-gap: 6px; }
+  /* 日付は日付入力欄と重なるため、画面では曜日だけ出し、正式な日付は印刷に出す */
+  .form-date { display: none; margin: 0; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .weekday-chip { border: 1px solid #000; border-radius: 999px; background: #fff; padding: 0 8px; font-size: 12px; line-height: 1.7; font-weight: 800; white-space: nowrap; }
+  .weekday-chip.sun { border-color: #c0271d; color: #c0271d; }
+  .weekday-chip.sat { border-color: #1d4ed8; color: #1d4ed8; }
+  .rel-badge { display: inline-block; border: 1px solid; border-radius: 999px; padding: 0 7px; font-size: 11px; line-height: 1.7; font-weight: 700; white-space: nowrap; }
   .rel-past { border-color: #2563eb; background: #dbeafe; color: #1e3a8a; }
   .rel-future { border-color: #ea580c; background: #ffedd5; color: #7c2d12; }
-  .approvals { display: flex; flex: none; overflow: hidden; border: 2px solid #000; border-radius: 6px; }
+  /* 印鑑欄は画面では読めない大きさのため出さず、印刷にだけ出す */
+  .approvals { display: none; flex: none; overflow: hidden; border: 2px solid #000; border-radius: 6px; }
   .approvals div { width: 29px; border-right: 1px solid #000; }
   @media (min-width: 640px) { .approvals div { width: 32px; } }
   .approvals div:last-child { border-right: 0; }
@@ -83,8 +94,9 @@
   .approvals .ap-box { height: 17px; width: auto; border-right: 0; }
   @media (min-width: 640px) { .approvals .ap-box { height: 19px; } }
 
-  .banner { margin-top: 3px; }
-  .banner:empty { display: none; }
+  /* 警告欄は1行分の高さを常時確保し、警告の出入りで表が上下にずれないようにする。
+     flex:none がないと min-height 指定で複数行警告時に欄が縮んで下と重なる。 */
+  .banner { flex: none; margin-top: 3px; min-height: 26px; }
   .banner-ok-big { border: 2px solid #1e7a34; border-radius: 10px; background: #1e7a34; color: #fff; padding: 1px 12px; text-align: center; }
   .banner-ok-big .big { font-size: 16px; font-weight: 700; letter-spacing: .1em; }
   .banner-ok-big .sub { margin-left: 10px; font-size: 12px; font-weight: 700; }
@@ -111,8 +123,19 @@
   .pos-chip.ok { background: #1e7a34; color: #fff; }
   .pos-chip.bad { background: #c0271d; color: #fff; }
   .position-bar p { margin: 0; font-size: 13px; line-height: 1.25; font-weight: 800; }
+  .position-bar .pos-label { flex: 1 1 160px; min-width: 130px; }
   .position-bar .x { margin: 0 6px; color: #ff9d94; }
   .position-bar .placeholder { font-size: 11px; font-weight: 700; color: #cfcfcf; }
+  /* 黒い表示の中に、表示中グループと入計・出計・残計・差を小さく常時出す */
+  .view-group { display: inline-flex; flex: none; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #cfcfcf; white-space: nowrap; }
+  .view-group .vg-name { border-radius: 999px; background: #fff; color: #1a1a1a; padding: 0 8px; line-height: 1.6; font-weight: 800; }
+  .view-group .vg-hint { color: #ffd54f; font-weight: 800; }
+  .summary-strip { display: inline-flex; flex: none; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; color: #cfcfcf; white-space: nowrap; }
+  .summary-strip b { margin-left: 2px; font-size: 15px; font-variant-numeric: tabular-nums; color: #fff; }
+  .summary-strip .sum-diff { border-radius: 999px; padding: 0 7px; line-height: 1.6; }
+  .summary-strip .sum-diff.ok { color: #7ee2a0; }
+  .summary-strip .sum-diff.ok b { color: #7ee2a0; }
+  .summary-strip .sum-diff.bad { background: #c0271d; color: #fff; }
   /* 締め状態・保存済：バックアップ読込のすぐ右にコンパクトに（専用の行は作らない） */
   .status-box { display: inline-flex; align-items: center; gap: 3px; flex: none; }
   .status-box .pos-chip { font-size: 12px; line-height: 1.5; padding: 1px 10px; background: #ececec; color: #555; }
@@ -187,6 +210,66 @@
   .designate-btn .sub-note { font-size: 12px; }
   .total-content-sub { display: block; font-size: 12px; line-height: 1.25; font-weight: 400; color: #5f6368; }
   .total-content-main { display: block; line-height: 1.25; }
+  /* 列グループの色分け（画面のみ。印刷では下の @media print で元に戻す）
+     入＝青／差立＝緑／配達＝黄／窓交付＝紫／出合計＝濃紫／残＝青緑。合計列は少し濃く。 */
+  .sheet-table thead tr th.grp-in { background: #cfdff3; }
+  .sheet-table thead tr th.grp-sashi { background: #cde6d2; }
+  .sheet-table thead tr th.grp-hai { background: #f6dfae; }
+  .sheet-table thead tr th.grp-mado { background: #e3cdf0; }
+  .sheet-table thead tr th.grp-out { background: #c3a9da; }
+  .sheet-table thead tr th.grp-zan { background: #b7dcd8; }
+  .sheet-table thead tr th.grp-total.grp-in { background: #a9c6ea; }
+  .sheet-table thead tr th.grp-total.grp-zan { background: #8fc2bc; }
+  .sheet-table tbody td.grp-in { background: #eef4fc; }
+  .sheet-table tbody td.grp-sashi { background: #edf7ef; }
+  .sheet-table tbody td.grp-hai { background: #fdf6e3; }
+  .sheet-table tbody td.grp-mado { background: #f7effa; }
+  .sheet-table tbody td.grp-out { background: #e6d9f2; }
+  .sheet-table tbody td.grp-zan { background: #eaf5f4; }
+  .sheet-table tbody td.total-cell.grp-in { background: #c4d9f2; }
+  .sheet-table tbody td.total-cell.grp-out { background: #d3bde6; }
+  .sheet-table tbody td.total-cell.grp-zan { background: #b3d8d3; }
+  .sheet-table tr.total-row td.grp-in { background: #dce9f8; }
+  .sheet-table tr.total-row td.grp-sashi { background: #d9eedd; }
+  .sheet-table tr.total-row td.grp-hai { background: #faecc9; }
+  .sheet-table tr.total-row td.grp-mado { background: #ecdff5; }
+  .sheet-table tr.total-row td.grp-out { background: #d3bde6; }
+  .sheet-table tr.total-row td.grp-zan { background: #d3e9e7; }
+  .sheet-table tr.total-row td.grp-total.grp-in { background: #b9d2ef; }
+  .sheet-table tr.total-row td.grp-total.grp-zan { background: #a5cec8; }
+  /* グループの境目は太い区切り線 */
+  .sheet-table th.grp-start, .sheet-table td.grp-start { border-left: 3px solid #000; }
+  /* 灰色欄・不一致・選択中・特送超過は色分けより優先する */
+  .sheet-table tbody td.grey-cell { background: #b8b8b8; }
+  .sheet-table tbody td.total-cell.bad { background: #fdeceb; }
+  .sheet-table tbody td.sub-bad { background: #fdeceb; }
+  .sheet-table tbody td.hl-active { background: #ffd54f; }
+  .sheet-table tbody td.grey-cell.hl-active { background: #c9a227; }
+  .sheet-table tbody td.total-cell.bad.hl-active { background: #ffb08a; }
+  .sheet-table td .designate-btn.is-open.hl-active { background: #ffd54f; }
+  .sheet-table td .designate-btn.is-grey.hl-active { background: #8a6d1f; }
+  /* 午前（橙帯）・午後（青帯）：同名の行を取り違えないよう行名欄に色帯と小表示 */
+  .sheet-table tbody th[scope="row"].row-am {
+    background: #fdf0d2; padding-left: 13px;
+    box-shadow: inset 7px 0 0 #e39a2d, 6px 0 6px -5px rgba(0,0,0,.45);
+  }
+  .sheet-table tbody th[scope="row"].row-pm {
+    background: #e3ebf6; padding-left: 13px;
+    box-shadow: inset 7px 0 0 #5b7fa6, 6px 0 6px -5px rgba(0,0,0,.45);
+  }
+  .sheet-table tbody th[scope="row"].row-hiki {
+    padding-left: 13px;
+    box-shadow: inset 7px 0 0 #1a1a1a, 6px 0 6px -5px rgba(0,0,0,.45);
+  }
+  .sheet-table tr.carry-bad th[scope="row"].row-am { background: #fdeceb; }
+  .ampm-sub { display: block; font-size: 10px; line-height: 1.15; font-weight: 700; letter-spacing: .18em; }
+  .row-am .ampm-sub { color: #9a6206; }
+  .row-pm .ampm-sub { color: #3d5a7a; }
+  /* 空欄の「特」は薄く（入力済み・選択中・超過時は濃く戻る） */
+  td.sub-empty .sub-top { border-bottom-color: #e3e6ea; }
+  td.sub-empty .sub-top .toku { color: #ccd1d8; font-weight: 400; }
+  .sheet-table td:focus-within .sub-top .toku,
+  .sheet-table td.hl-active .sub-top .toku { color: #1a1a1a; }
   details.help { margin-top: 8px; padding: 0 4px 8px; }
   details.help summary { cursor: pointer; padding: 4px 0; font-size: 14px; font-weight: 700; }
   details.help p { margin: 4px 0 0; font-size: 12px; line-height: 1.8; color: #5f6368; }
@@ -248,7 +331,7 @@
     .app.sheet-mode > main { display: block; }
     .form-head { align-items: flex-start; justify-content: flex-start; }
     .form-date-wrap { order: -1; }
-    .form-date { font-size: 16px; }
+    .form-date { display: block; font-size: 16px; }
     .form-title { order: 0; flex: 1; text-align: center; font-size: 24px; letter-spacing: .1em; }
     .approvals { order: 1; display: flex !important; margin-left: 0; border-radius: 12px; }
     .approvals div { width: 44px; }
@@ -285,6 +368,25 @@
     .monthly-report table { font-size: 11px; }
     .monthly-report .panel { box-shadow: none !important; }
     .monthly-report .report-chart { break-inside: avoid; }
+    /* 画面用の色分け・色帯・太い区切りは印刷では従来の様式に戻す */
+    .sheet-table thead tr:nth-child(1) th { background: #e8e8e8; }
+    .sheet-table thead tr:nth-child(2) th { background: #f3f3f3; }
+    .sheet-table thead tr:nth-child(3) th { background: #fff; }
+    .sheet-table tbody td { background: transparent !important; }
+    .sheet-table tbody td.grey-cell { background: #b8b8b8 !important; }
+    .sheet-table tbody td.total-cell { background: #f2f2f2 !important; }
+    .sheet-table tbody td.total-cell.bad { background: #fdeceb !important; }
+    .sheet-table tbody td.sub-bad { background: #fdeceb !important; }
+    .sheet-table tbody th[scope="row"].row-am,
+    .sheet-table tbody th[scope="row"].row-pm,
+    .sheet-table tbody th[scope="row"].row-hiki { background: #fff; padding-left: 6px; }
+    .sheet-table tr.total-row th[scope="row"].row-hiki { background: #f2f2f2; }
+    .sheet-table tr.carry-bad th[scope="row"].row-am { background: #fdeceb; }
+    .sheet-table th.grp-start, .sheet-table td.grp-start { border-left-width: 1px; }
+    .sheet-table th.total-emphasis, .sheet-table td.total-emphasis { border: 3px solid #000; }
+    .designate-btn.is-open { background: #eaf4ff; }
+    td.sub-empty .sub-top { border-bottom-color: #9aa0a6; }
+    td.sub-empty .sub-top .toku { color: #5f6368; font-weight: 700; }
     body { background: #fff; padding-bottom: 0; }
   }
 </style>
@@ -830,10 +932,10 @@ function sheetTableHtml(calc) {
     + "【灰色欄】入力不可欄。「灰色欄指定」で切替（全日付共通・自動保存）。各行合計欄も指定可。不要合計は灰色・非表示、計算影響なし。"
     + "【照合】各行「入＝出（差立＋配達＋窓交付）＋残」。入空欄でも出・残有なら不一致警告。「締めOK」条件：入1件以上、全行一致、前日繰越一致、特送別計≦主数。"
     + "【繰越】前日票有の場合のみ、前日繰越持ち戻り数と前日残合計を照合。不一致時は警告＋前日繰越行を赤表示。自動繰越（設定不要）：前日残合計（窓交付含む）を、翌日票表示時に空欄の前日繰越持ち戻り欄へ自動入力。青「前日残を繰越」・橙「残数を翌日へ繰越」は手動上書き。"
-    + "【選択欄】選択欄のみ黄地＋赤太枠（十字表示なし）。現在地「行名×列項目名」は上部ツールバーの黒い表示、締め状態・保存状態はバックアップ読込の右に常時表示。表は枠内で縦横スクロールし、見出し・行名は常時表示。ホイールで数値は不変、表を上下移動。Shift＋ホイールで表左右移動。"
+    + "【選択欄】選択欄のみ黄地＋赤太枠（十字表示なし）。現在地「行名×列項目名」・表示中グループ（残の部が画面外なら「残の部→」）・入計／出計／残計／差（差＝入計－（出計＋残計））は上部ツールバーの黒い表示、締め状態・保存状態はバックアップ読込の右に常時表示。列は入（青）・差立（緑）・配達（黄）・窓交付（紫）・残（青緑）に色分けし合計列は濃色、グループ境目は太線。行名欄は午前（橙帯）・午後（青帯）。色分け・色帯・日付の簡略表示（画面は曜日だけ）・印鑑欄の画面非表示は画面のみで、印刷形式は不変。表は枠内で縦横スクロールし、見出し・行名は常時表示。ホイールで数値は不変、表を上下移動。Shift＋ホイールで表左右移動。"
     + "【キー入力】Enter＝右横の次の入力可欄へ（灰色・合計は飛ばす。行末では次の行の先頭へ。Shift＋Enter＝逆順）。矢印キー＝上下左右の入力可欄へ移動。欄選択時は数字を全選択（そのまま打てば上書き）。"
-    + "【警告】空欄時は「未入力」。不一致の警告は押すとその行・欄へ移動。不一致のまま印刷する場合は一度確認。"
-    + "【特送別計】窓交付・不在留置欄（出・残）は2段入力：上段「特」＝特別送達別計（内数）、下段＝主数。別計は合計加算なし。別計＞主数なら赤表示＋警告、締めOK不可（保存可）。"
+    + "【警告】空欄時は「未入力」。不一致の警告は押すとその行・欄へ移動。不一致のまま印刷する場合は一度確認。警告欄は1行分の高さを常時確保し、警告表示で表位置は不変（複数行警告時は伸長）。"
+    + "【特送別計】窓交付・不在留置欄（出・残）は2段入力：上段「特」＝特別送達別計（内数）、下段＝主数。空欄の「特」は薄表示。別計は合計加算なし。別計＞主数なら赤表示＋警告、締めOK不可（保存可）。"
     + "【倍率】表だけの表示倍率（標準60%）。50%・60%・70%・80%・100%・全体表示（画面幅に合わせる）から選択、選択は本ブラウザに保存。上のボタンや警告は元の大きさ。印刷形式不変。"
     + "【保存】数値・欄指定・前年入力は本ブラウザ内に保存、月報も保持。別PC・別ブラウザと非共有。履歴・サイトデータ削除で消失。区切り毎に「バックアップ書出」推奨。読込時は現数値を置換。手動繰越の上書き・数値のある欄の灰色化は確認付き。"
     + "</p></details></div>";
@@ -851,11 +953,116 @@ function statusChipsHtml(calc) {
     : '<span class="pos-chip bad">保存不可</span>';
   return chip;
 }
+/* 列グループ（色分け・表示中グループ判定用）。列幅は表の colgroup と同じ。 */
+var GROUPS = [
+  { name: "入の部", a: 1, b: 7, cls: "grp-in" },
+  { name: "差立", a: 8, b: 19, cls: "grp-sashi" },
+  { name: "配達", a: 20, b: 29, cls: "grp-hai" },
+  { name: "窓交付", a: 30, b: 34, cls: "grp-mado" },
+  { name: "出合計", a: 35, b: 35, cls: "grp-out" },
+  { name: "残の部", a: 36, b: 53, cls: "grp-zan" }
+];
+var GROUP_STARTS = { 8: true, 20: true, 30: true, 35: true, 36: true };
+var COL_X = [];
+(function () {
+  var x = 120;
+  for (var c = 1; c <= 53; c++) { COL_X[c] = x; x += TOTAL_COLS[c] ? 68 : 60; }
+})();
+function groupOf(c) {
+  for (var i = 0; i < GROUPS.length; i++) {
+    if (c >= GROUPS[i].a && c <= GROUPS[i].b) return GROUPS[i];
+  }
+  return GROUPS[GROUPS.length - 1];
+}
+function summaryHtml(calc) {
+  var inTotal = calc.totals.grand[7] || 0;
+  var outTotal = calc.totals.grand[35] || 0;
+  var zanTotal = calc.totals.grand[53] || 0;
+  var diff = inTotal - (outTotal + zanTotal);
+  return "<span>入計<b>" + inTotal + "</b></span><span>出計<b>" + outTotal + "</b></span>"
+    + "<span>残計<b>" + zanTotal + "</b></span>"
+    + '<span class="sum-diff ' + (diff === 0 ? "ok" : "bad") + '">差<b>' + diff + "</b></span>";
+}
 function positionBarHtml(calc) {
   var label = activeCell
     ? '<p class="pos-label" data-pos-label="1">' + esc(activeCell.label) + '<span class="x">×</span>' + esc(colPath(activeCell.c)) + "</p>"
     : '<p class="pos-label placeholder" data-pos-label="1">現在地：未選択</p>';
-  return '<div class="position-bar" aria-live="polite">' + label + "</div>";
+  return '<div class="position-bar" aria-live="polite">' + label
+    + '<span class="view-group" data-view-group="1">表示中<span class="vg-name">入の部</span><span class="vg-hint">残の部 →</span></span>'
+    + '<span class="summary-strip" data-summary="1">' + summaryHtml(calc) + "</span></div>";
+}
+/* 色分け・午前午後帯・空欄「特」のクラス付け（表示のみ、計算・保存には無関係） */
+function decorateSheet() {
+  var i, els, a, b, c;
+  function mark(el, from, to) {
+    el.classList.add(groupOf(from).cls);
+    if (GROUP_STARTS[from]) el.classList.add("grp-start");
+    if (from === to && TOTAL_COLS[from]) el.classList.add("grp-total");
+  }
+  els = appEl.querySelectorAll(".sheet-table thead th[data-a]");
+  for (i = 0; i < els.length; i++) {
+    a = Number(els[i].getAttribute("data-a"));
+    b = Number(els[i].getAttribute("data-b"));
+    if (a >= 1) mark(els[i], a, b);
+  }
+  els = appEl.querySelectorAll(".sheet-table tbody td[data-c]");
+  for (i = 0; i < els.length; i++) {
+    c = Number(els[i].getAttribute("data-c"));
+    mark(els[i], c, Number(els[i].getAttribute("data-cend") || c));
+  }
+  /* 灰色欄指定モードの欄はボタン側に列番号がある */
+  els = appEl.querySelectorAll(".sheet-table .designate-btn[data-c]");
+  for (i = 0; i < els.length; i++) {
+    c = Number(els[i].getAttribute("data-c"));
+    if (els[i].parentNode) mark(els[i].parentNode, c, c);
+  }
+  els = appEl.querySelectorAll(".sheet-table th[data-rowlabel]");
+  for (i = 0; i < els.length; i++) {
+    var r = Number(els[i].getAttribute("data-rowlabel"));
+    if (r < 7 || (r >= 8 && r < 29)) {
+      els[i].classList.add(r < 7 ? "row-am" : "row-pm");
+      var sub = document.createElement("span");
+      sub.className = "ampm-sub no-print";
+      sub.textContent = r < 7 ? "午前" : "午後";
+      els[i].appendChild(sub);
+    } else if (r === 7) {
+      els[i].classList.add("row-hiki");
+    }
+  }
+  els = appEl.querySelectorAll("[data-subcell]");
+  for (i = 0; i < els.length; i++) {
+    var input = els[i].querySelector("[data-subinput]");
+    els[i].classList.toggle("sub-empty", !input || input.value === "");
+  }
+}
+var lastViewGroupHtml = "";
+function updateGroupIndicator() {
+  var box = appEl.querySelector(".sheet-scroll");
+  var table = appEl.querySelector(".sheet-table");
+  var el = appEl.querySelector("[data-view-group]");
+  if (!box || !table || !el) return;
+  var rectWidth = table.getBoundingClientRect().width;
+  var zoom = rectWidth > 0 ? rectWidth / 3324 : 1;
+  var leftX = box.scrollLeft / zoom + 124;
+  var rightX = box.scrollLeft / zoom + box.clientWidth / zoom;
+  var name, hint = "";
+  if (box.scrollWidth <= box.clientWidth + 1) {
+    name = "全体";
+  } else {
+    name = GROUPS[GROUPS.length - 1].name;
+    for (var i = 0; i < GROUPS.length; i++) {
+      var g = GROUPS[i];
+      var endX = COL_X[g.b] + (TOTAL_COLS[g.b] ? 68 : 60);
+      if (leftX < endX) { name = g.name; break; }
+    }
+    if (rightX < COL_X[36] + 60) hint = "残の部 →";
+  }
+  var html = '表示中<span class="vg-name">' + name + "</span>"
+    + (hint ? '<span class="vg-hint">' + hint + "</span>" : "");
+  if (html !== lastViewGroupHtml) {
+    lastViewGroupHtml = html;
+    el.innerHTML = html;
+  }
 }
 function sheetViewHtml(tabsHtml) {
   var calc = sheetCalc(date);
@@ -863,7 +1070,10 @@ function sheetViewHtml(tabsHtml) {
   var dayDiff = Math.round((new Date(date + "T00:00:00") - new Date(todayStr + "T00:00:00")) / 86400000);
   var rel = dayDiff === -1 ? "前日の票" : dayDiff === 1 ? "翌日の票"
     : dayDiff < -1 ? (-dayDiff) + "日前" : dayDiff > 1 ? dayDiff + "日後" : null;
-  /* 最上段：タイトル・日付・印鑑欄をひとまとまりで中央に。印刷時は日付左・題名中央・印鑑欄右に戻る。 */
+  /* 最上段：タイトル・日付をひとまとまりで中央に（印鑑欄は印刷のみ）。
+     画面では日付入力欄と重なる正式な日付を出さず曜日だけ示し、印刷時は日付左・題名中央・印鑑欄右に戻る。 */
+  var weekday = new Date(date + "T00:00:00").getDay();
+  var weekdayLabel = ["日","月","火","水","木","金","土"][weekday];
   var h = '<div class="form-head">'
     + '<h1 class="form-title">書留 通常 郵便物出入票</h1>'
     + '<div class="date-controls no-print">'
@@ -872,6 +1082,7 @@ function sheetViewHtml(tabsHtml) {
     + '<button type="button" class="btn btn-orange" data-action="next-day" aria-label="翌日の票へ">翌日 ▶</button>'
     + '<button type="button" class="btn' + (date === todayStr ? " btn-black" : "") + '" data-action="today" aria-label="今日の票へ">今日</button></div>'
     + '<div class="form-date-wrap"><p class="form-date">' + formatJapaneseDate(date) + "</p>"
+    + '<span class="weekday-chip no-print' + (weekday === 0 ? " sun" : weekday === 6 ? " sat" : "") + '">' + weekdayLabel + "曜</span>"
     + (rel ? '<span class="rel-badge no-print ' + (dayDiff < 0 ? "rel-past" : "rel-future") + '">' + rel + "</span>" : "")
     + "</div>"
     + '<div class="approvals" aria-label="承認欄（局長・副部長・部長・課長・課長代理・早番・遅番）">'
@@ -881,8 +1092,10 @@ function sheetViewHtml(tabsHtml) {
   /* 2段目1行：タブ・操作ボタン・倍率・現在地（締め状態・保存済） */
   h += '<div class="toolbar no-print">'
     + tabsHtml
+    + '<span class="tool-sep" aria-hidden="true"></span>'
     + '<button type="button" class="btn btn-blue" data-action="carry-prev"><span class="btn-icon" aria-hidden="true">↩️</span>前日残を繰越</button>'
     + '<button type="button" class="btn btn-orange" data-action="carry-next"><span class="btn-icon" aria-hidden="true">↪️</span>残数を翌日へ繰越</button>'
+    + '<span class="tool-sep" aria-hidden="true"></span>'
     + '<button type="button" class="btn" data-action="print"><span class="btn-icon" aria-hidden="true">🖨️</span>印刷</button>'
     + '<button type="button" class="btn' + (designateMode ? " btn-black" : "") + '" data-action="toggle-designate" aria-pressed="' + designateMode + '">'
     + '<span class="btn-icon" aria-hidden="true">⬛</span>' + (designateMode ? "指定終了" : "灰色欄指定") + "</button>"
@@ -893,8 +1106,9 @@ function sheetViewHtml(tabsHtml) {
           + (o === "fit" ? "全体表示" : o + "%") + "</option>";
       }).join("")
     + "</select></label>"
-    + '<button type="button" class="btn" data-action="export-backup"><span class="btn-icon" aria-hidden="true">💾</span>バックアップ書出</button>'
-    + '<button type="button" class="btn" data-action="import-backup"><span class="btn-icon" aria-hidden="true">📂</span>バックアップ読込</button>'
+    + '<span class="tool-sep" aria-hidden="true"></span>'
+    + '<button type="button" class="btn btn-weak" data-action="export-backup"><span class="btn-icon" aria-hidden="true">💾</span>バックアップ書出</button>'
+    + '<button type="button" class="btn btn-weak" data-action="import-backup"><span class="btn-icon" aria-hidden="true">📂</span>バックアップ読込</button>'
     + '<input type="file" accept=".json,application/json" data-import-file="1" style="display:none" aria-label="バックアップファイルを選ぶ">'
     + '<span class="status-box" data-pos-status="1" aria-live="polite">' + statusChipsHtml(calc) + "</span>"
     + positionBarHtml(calc)
@@ -1154,8 +1368,11 @@ function render() {
   var body = view === "report" ? reportViewHtml()
     : view === "summary" ? summaryViewHtml() : sheetViewHtml(tabs);
   appEl.innerHTML = (view === "sheet" ? "" : tabs) + "<main>" + body + "</main>";
+  lastViewGroupHtml = "";
+  if (view === "sheet") decorateSheet();
   applyHighlight();
   applyScale();
+  if (view === "sheet") updateGroupIndicator();
 }
 /* 倍率：表だけを選択倍率（標準60%）で表示する。全体表示は画面幅に収まる倍率まで縮小。
    上のボタンや警告は元の大きさ。印刷時は @media print の zoom が !important で
@@ -1178,7 +1395,16 @@ function applyScale() {
   var factor = Math.floor((avail / tableWidth) * 1000) / 1000;
   table.style.zoom = String(factor);
 }
-window.addEventListener("resize", applyScale);
+window.addEventListener("resize", function () {
+  applyScale();
+  updateGroupIndicator();
+});
+/* 表の横スクロールに合わせて「表示中グループ／残の部→」を更新する */
+appEl.addEventListener("scroll", function (e) {
+  if (e.target && e.target.classList && e.target.classList.contains("sheet-scroll")) {
+    updateGroupIndicator();
+  }
+}, true);
 function applyHighlight() {
   /* 選択中のセルだけを示す。行・列全体の十字表示はしない。 */
   var i, els;
@@ -1245,7 +1471,10 @@ function updateComputed() {
     key = els[i].getAttribute("data-subcell");
     var subBad = (calc.sheet.subValues[key] || 0) > (calc.sheet.values[key] || 0);
     els[i].classList.toggle("sub-bad", subBad);
+    els[i].classList.toggle("sub-empty", !(calc.sheet.subValues[key] > 0));
   }
+  var summaryEl = appEl.querySelector("[data-summary]");
+  if (summaryEl) summaryEl.innerHTML = summaryHtml(calc);
   var note = appEl.querySelector("[data-carrynote]");
   if (note) note.style.display = calc.carryMismatch ? "" : "none";
   var label0 = appEl.querySelector('[data-rowlabel="0"]');
