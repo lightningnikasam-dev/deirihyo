@@ -22,8 +22,8 @@
   input[type="number"]::-webkit-outer-spin-button,
   input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
   /* 表が主役：余白は最小限にし、文字・ボタンは上の細い帯にまとめる */
-  .app { padding: 4px 4px 12px; }
-  @media (min-width: 640px) { .app { padding: 4px 6px 12px; } }
+  .app { padding: 2px 4px 8px; }
+  @media (min-width: 640px) { .app { padding: 2px 6px 8px; } }
   /* 出入票画面は画面の高さいっぱいを使い、表が残りの高さを全部使う */
   .app.sheet-mode {
     display: flex; flex-direction: column;
@@ -36,18 +36,19 @@
   .app.sheet-mode.fit-mode { height: auto; }
   .app.sheet-mode.fit-mode > main { display: block; }
 
-  .tabs { display: flex; gap: 4px; margin-bottom: 4px; }
-  .tabs button { flex: 1; min-height: 28px; border: 2px solid #000; padding: 2px 8px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .tabs { display: flex; gap: 3px; margin-bottom: 3px; }
+  .toolbar .tabs { margin-bottom: 0; flex: none; }
+  .tabs button { flex: 1; min-height: 24px; border: 2px solid #000; padding: 1px 8px; font-size: 12px; font-weight: 700; white-space: nowrap; }
   .tabs button[aria-pressed="true"] { background: #000; color: #fff; }
-  @media (min-width: 640px) { .tabs button { flex: none; padding: 2px 14px; font-size: 14px; } }
+  @media (min-width: 640px) { .tabs button { flex: none; padding: 1px 8px; font-size: 12px; } }
 
-  .btn { min-height: 28px; border: 2px solid #000; background: #fff; padding: 2px 9px; font-size: 13px; font-weight: 700; white-space: nowrap; }
-  .scale-select { min-height: 28px; border: 2px solid #000; border-radius: 999px; background: #fff; padding: 1px 6px; font-size: 13px; font-weight: 700; }
+  .btn { min-height: 24px; border: 2px solid #000; background: #fff; padding: 1px 6px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .scale-select { min-height: 24px; border: 2px solid #000; border-radius: 999px; background: #fff; padding: 0 4px; font-size: 12px; font-weight: 700; }
   .btn-blue { border-color: #2563eb; background: #dbeafe; color: #1e3a8a; }
   .btn-orange { border-color: #ea580c; background: #ffedd5; color: #7c2d12; }
   .btn-black { background: #000; color: #fff; }
   .btn-red-fill { border-color: #c0271d; background: #c0271d; color: #fff; }
-  .btn-icon { font-size: 1.25em; line-height: 1; margin-right: 5px; vertical-align: -0.12em; }
+  .btn-icon { font-size: 1.1em; line-height: 1; margin-right: 3px; vertical-align: -0.12em; }
   .tabs .btn-icon { font-size: 1.1em; margin-right: 3px; }
   @media (max-width: 639px) {
     .tabs button { padding: 2px 4px; }
@@ -57,94 +58,107 @@
   }
   .row-flex { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
   @media (min-width: 640px) { .row-flex { gap: 5px; } }
-  .date-input { min-height: 28px; border: 1px solid #000; background: #fff; padding: 1px 6px; font-size: 14px; }
+  .date-input { min-height: 24px; border: 1px solid #000; background: #fff; padding: 0 4px; font-size: 13px; }
   .dim { color: #5f6368; }
   .small { font-size: 13px; }
   .bold { font-weight: 700; }
-  .notice { margin: 4px 0 0; font-size: 13px; font-weight: 700; }
+  .notice { margin: 3px 0 0; font-size: 12px; font-weight: 700; }
 
-  .form-head { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; row-gap: 4px; }
-  .form-date { display: inline; font-size: 14px; font-weight: 700; white-space: nowrap; }
-  .rel-badge { display: inline-block; margin-left: 6px; border: 1px solid; border-radius: 999px; padding: 0 7px; font-size: 11px; font-weight: 700; vertical-align: 2px; }
+  /* 最上段1行：左にタイトル、次に日付、右端に印鑑欄（画面では小さく） */
+  .form-head { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; row-gap: 3px; }
+  .form-title { flex: none; margin: 0; text-align: left; font-size: 15px; letter-spacing: .03em; white-space: nowrap; }
+  @media (min-width: 640px) { .form-title { font-size: 17px; } }
+  .date-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; }
+  .form-date-wrap { display: inline-flex; align-items: center; }
+  .form-date { display: inline; margin: 0; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .rel-badge { display: inline-block; margin-left: 6px; border: 1px solid; border-radius: 999px; padding: 0 7px; font-size: 11px; font-weight: 700; }
   .rel-past { border-color: #2563eb; background: #dbeafe; color: #1e3a8a; }
   .rel-future { border-color: #ea580c; background: #ffedd5; color: #7c2d12; }
-  .form-title { flex: 1; margin: 0; text-align: center; font-size: 17px; letter-spacing: .05em; white-space: nowrap; }
-  @media (min-width: 640px) { .form-title { font-size: 19px; letter-spacing: .08em; } }
-  .approvals { display: none; overflow: hidden; border: 2px solid #000; border-radius: 8px; }
-  @media (min-width: 640px) { .approvals { display: flex; } }
-  .approvals div { width: 40px; border-right: 1px solid #000; }
+  .approvals { display: flex; overflow: hidden; margin-left: auto; border: 2px solid #000; border-radius: 6px; }
+  .approvals div { width: 29px; border-right: 1px solid #000; }
+  @media (min-width: 640px) { .approvals div { width: 32px; } }
   .approvals div:last-child { border-right: 0; }
-  .approvals .ap-label { border-bottom: 1px solid #000; text-align: center; font-size: 9px; line-height: 13px; white-space: nowrap; }
-  .approvals .ap-box { height: 23px; width: auto; border-right: 0; }
+  .approvals .ap-label { border-bottom: 1px solid #000; text-align: center; font-size: 7px; line-height: 11px; white-space: nowrap; }
+  @media (min-width: 640px) { .approvals .ap-label { font-size: 8px; } }
+  .approvals .ap-box { height: 17px; width: auto; border-right: 0; }
+  @media (min-width: 640px) { .approvals .ap-box { height: 19px; } }
 
-  .banner { margin-top: 4px; }
-  .banner-ok-big { border: 2px solid #1e7a34; border-radius: 12px; background: #1e7a34; color: #fff; padding: 2px 12px; text-align: center; }
-  .banner-ok-big .big { font-size: 20px; font-weight: 700; letter-spacing: .1em; }
-  .banner-ok-big .sub { margin-left: 10px; font-size: 13px; font-weight: 700; }
-  .banner-alert { border: 2px solid #c0271d; border-radius: 12px; background: #fdeceb; color: #c0271d; padding: 3px 10px; font-size: 13px; font-weight: 700; }
-  .banner-ok { border: 2px solid #1e7a34; border-radius: 12px; background: #e9f7ee; color: #1e7a34; padding: 3px 10px; font-size: 13px; font-weight: 700; }
-  .banner .banner-alert { margin-top: 4px; }
+  .banner { margin-top: 3px; }
+  .banner:empty { display: none; }
+  .banner-ok-big { border: 2px solid #1e7a34; border-radius: 10px; background: #1e7a34; color: #fff; padding: 1px 12px; text-align: center; }
+  .banner-ok-big .big { font-size: 16px; font-weight: 700; letter-spacing: .1em; }
+  .banner-ok-big .sub { margin-left: 10px; font-size: 12px; font-weight: 700; }
+  .banner-alert { border: 2px solid #c0271d; border-radius: 10px; background: #fdeceb; color: #c0271d; padding: 2px 10px; font-size: 12px; font-weight: 700; }
+  .banner-ok { border: 2px solid #1e7a34; border-radius: 10px; background: #e9f7ee; color: #1e7a34; padding: 2px 10px; font-size: 12px; font-weight: 700; }
+  .banner .banner-alert { margin-top: 3px; }
   .banner > .banner-alert:first-child { margin-top: 0; }
   .banner-empty { border: 2px dashed #9aa0a6; border-radius: 12px; background: #f3f3f3; color: #5f6368; padding: 3px 10px; font-size: 13px; font-weight: 700; text-align: center; }
   .banner-alert button { min-height: 0; border: 0; background: none; padding: 2px 1px; font: inherit; font-weight: 800; color: inherit; text-decoration: underline; text-underline-offset: 3px; border-radius: 6px; }
   .banner-alert button:hover, .banner-alert button:focus-visible { background: #fff; }
 
-  .controls { margin-top: 4px; }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 4px; margin-top: 3px; }
+  .toolbar .scale-label { display: inline-flex; align-items: center; gap: 2px; font-size: 12px; font-weight: 700; white-space: nowrap; }
   .confirm-box { margin-top: 4px; border: 2px solid #c0271d; border-radius: 12px; background: #fdeceb; padding: 6px 10px; }
   .confirm-box p { margin: 0; font-size: 13px; font-weight: 700; color: #c0271d; }
   .confirm-box .row-flex { margin-top: 6px; }
   .designate-note { margin-top: 4px; border: 2px solid #000; border-radius: 12px; background: #fff3c4; padding: 4px 10px; font-size: 13px; font-weight: 700; }
   .backup-note { font-size: 11px; color: #5f6368; }
 
-  .position-bar { position: sticky; top: 0; z-index: 40; margin-top: 4px; min-height: 34px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 12px; row-gap: 2px; border: 2px solid #000; border-radius: 12px; background: #1a1a1a; color: #fff; padding: 2px 12px; }
-  .pos-status { display: inline-flex; flex-wrap: wrap; gap: 5px; align-items: center; }
-  .pos-chip { border-radius: 999px; padding: 1px 9px; font-size: 12px; font-weight: 800; white-space: nowrap; background: #3a3a3a; color: #e8e8e8; }
+  /* 現在地・締め状態・保存済はツールバーの右側の黒い部分に統合（常時表示） */
+  .position-bar { flex: 1 1 150px; min-width: 140px; min-height: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 8px; row-gap: 1px; border-radius: 8px; background: #1a1a1a; color: #fff; padding: 1px 9px; }
+  .pos-status { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  .pos-chip { border-radius: 999px; padding: 0 8px; font-size: 11px; font-weight: 800; white-space: nowrap; background: #3a3a3a; color: #e8e8e8; }
   .pos-chip.ok { background: #1e7a34; color: #fff; }
   .pos-chip.bad { background: #c0271d; color: #fff; }
-  .position-bar p { margin: 0; font-size: 16px; line-height: 1.3; font-weight: 800; }
-  @media (min-width: 640px) { .position-bar p { font-size: 17px; } }
-  .position-bar .x { margin: 0 7px; color: #ff9d94; }
-  .position-bar .placeholder { font-size: 13px; font-weight: 700; color: #cfcfcf; }
+  .position-bar p { margin: 0; font-size: 13px; line-height: 1.25; font-weight: 800; }
+  .position-bar .x { margin: 0 6px; color: #ff9d94; }
+  .position-bar .placeholder { font-size: 11px; font-weight: 700; color: #cfcfcf; }
+  /* 締め状態・保存済：バックアップ読込のすぐ右にコンパクトに（専用の行は作らない） */
+  .status-box { display: inline-flex; align-items: center; gap: 3px; flex: none; }
+  .status-box .pos-chip { font-size: 12px; line-height: 1.5; padding: 1px 10px; background: #ececec; color: #555; }
+  .status-box .pos-chip.ok { background: #1e7a34; color: #fff; font-size: 13px; padding: 1px 12px; }
+  .status-box .pos-chip.bad { background: #c0271d; color: #fff; }
+  .status-box .pos-chip.saved { background: #1a1a1a; color: #fff; }
 
   /* 表の中で縦横スクロールさせる。見出し（thead）と行名は sticky で常時表示。
      出入票画面では上の帯を除いた画面の高さを全部表に使う（flex）。 */
-  .sheet-scroll { margin-top: 4px; overflow: auto; overscroll-behavior: contain; border: 2px solid #000; border-radius: 10px; }
+  .sheet-scroll { margin-top: 3px; overflow: auto; overscroll-behavior: contain; border: 2px solid #000; border-radius: 10px; }
   .app.sheet-mode .sheet-scroll { flex: 1 1 auto; min-height: 140px; }
   .app.sheet-mode.fit-mode .sheet-scroll { flex: none; }
   .sheet-table { table-layout: fixed; width: 3324px; min-width: 3324px; max-width: 3324px; border-collapse: collapse; }
-  .sheet-table th, .sheet-table td { overflow: hidden; min-width: 0; border: 1px solid #000; text-align: center; vertical-align: middle; padding: 0; scroll-margin-top: 110px; scroll-margin-left: 128px; }
+  .sheet-table th, .sheet-table td { overflow: hidden; min-width: 0; border: 1px solid #000; text-align: center; vertical-align: middle; padding: 0; scroll-margin-top: 185px; scroll-margin-left: 128px; }
   .sheet-table thead th { position: sticky; z-index: 20; font-weight: 700; padding: 0 2px; }
-  .sheet-table thead tr:nth-child(1) { height: 28px; }
-  .sheet-table thead tr:nth-child(2) { height: 32px; }
-  .sheet-table thead tr:nth-child(1) th { top: 0; background: #e8e8e8; font-size: 14px; }
-  .sheet-table thead tr:nth-child(2) th { top: 28px; background: #f3f3f3; font-size: 13px; }
-  .sheet-table thead tr:nth-child(3) th { top: 60px; background: #fff; font-size: 13px; }
+  .sheet-table thead tr:nth-child(1) { height: 34px; }
+  .sheet-table thead tr:nth-child(2) { height: 38px; }
+  .sheet-table thead tr:nth-child(1) th { top: 0; background: #e8e8e8; font-size: 17px; }
+  .sheet-table thead tr:nth-child(2) th { top: 34px; background: #f3f3f3; font-size: 16px; }
+  .sheet-table thead tr:nth-child(3) th { top: 72px; background: #fff; font-size: 15px; }
   .sheet-table thead th.sheet-corner { left: 0; z-index: 40; min-width: 120px; }
   .sheet-table thead tr:nth-child(3) th,
   .sheet-table thead th[rowspan="2"],
   .sheet-table thead th[rowspan="3"] { border-bottom: 3px solid #000; }
   .sheet-table thead th { box-shadow: 0 6px 6px -5px rgba(0,0,0,.45); }
-  .sheet-table tbody tr { height: 44px; }
-  @media (min-width: 640px) { .sheet-table tbody tr { height: 48px; } }
+  .sheet-table tbody tr { height: 52px; }
+  @media (min-width: 640px) { .sheet-table tbody tr { height: 58px; } }
   .sheet-table tbody th[scope="row"] {
     position: sticky; left: 0; z-index: 10; min-width: 120px; background: #fff;
-    padding: 0 6px; text-align: left; font-size: 14px; font-weight: 700; white-space: nowrap;
+    padding: 0 6px; text-align: left; font-size: 17px; font-weight: 700; white-space: nowrap;
     border-right: 3px solid #000; box-shadow: 6px 0 6px -5px rgba(0,0,0,.45);
   }
   .sheet-table tbody th[scope="row"].bad-label { color: #c0271d; }
-  .sheet-table tbody th .row-sub { display: block; font-size: 10px; font-weight: 400; color: #5f6368; }
+  .sheet-table tbody th .row-sub { display: block; font-size: 12px; font-weight: 400; color: #5f6368; }
   .sheet-table tbody th .row-sub.bad { font-weight: 700; color: #c0271d; }
   .sheet-table th.total-emphasis, .sheet-table td.total-emphasis { border: 3px solid #000; }
-  .sheet-table tr.total-row { background: #f2f2f2; font-weight: 700; }
+  .sheet-table tr.total-row { background: #f2f2f2; font-size: 19px; font-weight: 700; }
   .sheet-table tr.total-row th[scope="row"] { background: #f2f2f2; }
   .sheet-table tr.carry-bad th[scope="row"] { background: #fdeceb; }
   .thick-bottom { border-bottom: 3px solid #000 !important; }
-  .v-text { display: inline-block; font-size: 12px; line-height: 1.15; letter-spacing: .08em; writing-mode: vertical-rl; }
-  .cell-input { height: 44px; width: 100%; min-width: 0; border: 0; background: transparent; text-align: center; font-size: 16px; outline: none; padding: 0; }
-  @media (min-width: 640px) { .cell-input { height: 48px; font-size: 18px; } }
+  .v-text { display: inline-block; font-size: 15px; line-height: 1.1; letter-spacing: .08em; writing-mode: vertical-rl; }
+  .cell-input { height: 52px; width: 100%; min-width: 0; border: 0; background: transparent; text-align: center; font-size: 20px; outline: none; padding: 0; }
+  @media (min-width: 640px) { .cell-input { height: 58px; font-size: 23px; } }
   td.grey-cell { background: #b8b8b8; }
-  td.total-cell { background: #f2f2f2; font-size: 15px; font-weight: 700; }
-  @media (min-width: 640px) { td.total-cell { font-size: 16px; } }
+  td.total-cell { background: #f2f2f2; font-size: 18px; font-weight: 700; }
+  @media (min-width: 640px) { td.total-cell { font-size: 20px; } }
   td.total-cell.bad { background: #fdeceb; color: #c0271d; }
   /* 選択中のセルだけを示す（行・列全体の十字表示はしない） */
   td.hl-active { background: #ffd54f; outline: 3px solid #c0271d; outline-offset: -3px; }
@@ -153,25 +167,25 @@
   td.total-cell.hl-active, .sheet-table tr.total-row td.hl-active { background: #ffd54f; }
   td.total-cell.bad.hl-active { background: #ffb08a; }
   td.sub-bad { background: #fdeceb !important; }
-  .sub-top { display: flex; align-items: center; justify-content: center; gap: 2px; border-bottom: 1px dotted #9aa0a6; height: 20px; }
-  .sub-top .toku { font-size: 10px; font-weight: 700; color: #5f6368; }
+  .sub-top { display: flex; align-items: center; justify-content: center; gap: 2px; border-bottom: 1px dotted #9aa0a6; height: 23px; }
+  .sub-top .toku { font-size: 12px; font-weight: 700; color: #5f6368; }
   td.sub-bad .sub-top .toku { color: #c0271d; }
-  .sub-input { height: 20px; min-height: 20px; width: 38px; min-width: 0; border: 0; background: transparent; text-align: center; font-size: 12px; outline: none; padding: 0; }
+  .sub-input { height: 23px; min-height: 23px; width: 40px; min-width: 0; border: 0; background: transparent; text-align: center; font-size: 15px; outline: none; padding: 0; }
   td.sub-bad .sub-input { font-weight: 700; color: #c0271d; }
-  .main-input { height: 24px; min-height: 24px; width: 100%; min-width: 0; border: 0; background: transparent; text-align: center; font-size: 16px; outline: none; padding: 0; }
-  .designate-btn { height: 44px; width: 100%; min-width: 0; border: 0; border-radius: 0; text-align: center; font-size: 16px; padding: 0; }
+  .main-input { height: 29px; min-height: 29px; width: 100%; min-width: 0; border: 0; background: transparent; text-align: center; font-size: 20px; outline: none; padding: 0; }
+  .designate-btn { height: 52px; width: 100%; min-width: 0; border: 0; border-radius: 0; text-align: center; font-size: 20px; padding: 0; }
   @media (min-width: 640px) {
-    .sub-top { height: 22px; }
-    .sub-input { height: 22px; min-height: 22px; font-size: 13px; }
-    .main-input { height: 26px; min-height: 26px; font-size: 18px; }
-    .designate-btn { height: 48px; font-size: 17px; }
+    .sub-top { height: 25px; }
+    .sub-input { height: 25px; min-height: 25px; font-size: 16px; }
+    .main-input { height: 33px; min-height: 33px; font-size: 23px; }
+    .designate-btn { height: 58px; font-size: 22px; }
   }
   .designate-btn.is-grey { background: #666; color: #fff; }
   .designate-btn.is-open { background: #eaf4ff; outline: 2px dashed #5b8def; outline-offset: -2px; }
   .designate-btn.is-open.hl-active { background: #ffd54f; outline: 3px solid #c0271d; outline-offset: -3px; }
   .designate-btn.is-grey.hl-active { background: #8a6d1f; outline: 3px solid #c0271d; outline-offset: -3px; }
-  .designate-btn .sub-note { font-size: 10px; }
-  .total-content-sub { display: block; font-size: 10px; line-height: 1.25; font-weight: 400; color: #5f6368; }
+  .designate-btn .sub-note { font-size: 12px; }
+  .total-content-sub { display: block; font-size: 12px; line-height: 1.25; font-weight: 400; color: #5f6368; }
   .total-content-main { display: block; line-height: 1.25; }
   details.help { margin-top: 8px; padding: 0 4px 8px; }
   details.help summary { cursor: pointer; padding: 4px 0; font-size: 14px; font-weight: 700; }
@@ -218,8 +232,8 @@
 
   @media (orientation: landscape) and (max-height: 540px) {
     .app { padding-left: max(4px, env(safe-area-inset-left)); padding-right: max(4px, env(safe-area-inset-right)); }
-    .position-bar { min-height: 30px; }
-    .position-bar p { font-size: 15px; }
+    .position-bar { min-height: 24px; }
+    .position-bar p { font-size: 13px; }
   }
 
   @page { size: A3 landscape; margin: 8mm; }
@@ -233,14 +247,27 @@
     .app.sheet-mode { display: block; height: auto; }
     .app.sheet-mode > main { display: block; }
     .form-head { align-items: flex-start; }
+    .form-date-wrap { order: -1; }
     .form-date { font-size: 16px; }
-    .form-title { font-size: 24px; letter-spacing: .1em; }
-    .approvals { display: flex !important; border-radius: 12px; }
+    .form-title { order: 0; flex: 1; text-align: center; font-size: 24px; letter-spacing: .1em; }
+    .approvals { order: 1; display: flex !important; margin-left: 0; border-radius: 12px; }
     .approvals div { width: 44px; }
     .approvals .ap-label { font-size: 10px; line-height: 16px; }
     .approvals .ap-box { height: 36px; }
     .sheet-scroll { overflow: visible !important; max-height: none !important; border-radius: 0 !important; box-shadow: none !important; }
     .sheet-table { font-size: 9px; zoom: 0.455 !important; }
+    .sheet-table thead tr:nth-child(1) { height: 28px; }
+    .sheet-table thead tr:nth-child(2) { height: 32px; }
+    .sheet-table thead tr:nth-child(1) th { font-size: 14px; }
+    .sheet-table thead tr:nth-child(2) th { font-size: 13px; }
+    .sheet-table thead tr:nth-child(3) th { font-size: 13px; }
+    .v-text { font-size: 12px; line-height: 1.15; }
+    .sheet-table tbody th[scope="row"] { font-size: 14px; }
+    .sheet-table tbody th .row-sub { font-size: 10px; }
+    .sheet-table tr.total-row { font-size: inherit; }
+    td.total-cell { font-size: 15px; }
+    .sub-top .toku { font-size: 10px; }
+    .total-content-sub { font-size: 10px; }
     .sheet-table tbody tr { height: 44px; }
     .cell-input { height: 44px; font-size: 16px; }
     .sub-top { height: 20px; }
@@ -611,20 +638,12 @@ function sheetCalc(d) {
 }
 function bannerHtml(calc) {
   var html = "";
-  if (calc.shimeOk) {
-    html += '<div class="banner-ok-big"><span class="big">締めOK</span><span class="sub">全行一致（入＝出＋残）'
-      + (calc.prevZan !== null ? "／前日繰越も一致" : "") + "</span></div>";
-  } else if (calc.mismatches.length > 0) {
+  if (calc.mismatches.length > 0) {
     html += '<div role="alert" class="banner-alert">不一致行（押すとその行へ）：'
       + calc.mismatches.map(function (m) {
           return '<button type="button" data-action="jump-row" data-row="' + (m.row - 1) + '">'
             + m.row + "行目（" + esc(m.label) + "）が " + Math.abs(m.diff) + "個差［" + (m.diff > 0 ? "入過多" : "出＋残過多") + "］</button>";
         }).join("、") + "</div>";
-  } else if (!calc.hasAnyInput) {
-    html += '<div class="banner-empty">未入力</div>';
-  } else {
-    html += '<div class="banner-ok">全行一致（入＝出＋残）'
-      + (calc.subMismatches.length > 0 ? "。但し特送別計に問題有（下記警告）" : "") + "</div>";
   }
   if (calc.carryMismatch && calc.prevZan !== null) {
     html += '<div role="alert" class="banner-alert">'
@@ -811,7 +830,7 @@ function sheetTableHtml(calc) {
     + "【灰色欄】入力不可欄。「灰色欄指定」で切替（全日付共通・自動保存）。各行合計欄も指定可。不要合計は灰色・非表示、計算影響なし。"
     + "【照合】各行「入＝出（差立＋配達＋窓交付）＋残」。入空欄でも出・残有なら不一致警告。「締めOK」条件：入1件以上、全行一致、前日繰越一致、特送別計≦主数。"
     + "【繰越】前日票有の場合のみ、前日繰越持ち戻り数と前日残合計を照合。不一致時は警告＋前日繰越行を赤表示。自動繰越（設定不要）：前日残合計（窓交付含む）を、翌日票表示時に空欄の前日繰越持ち戻り欄へ自動入力。青「前日残を繰越」・橙「残数を翌日へ繰越」は手動上書き。"
-    + "【選択欄】選択欄のみ黄地＋赤太枠（十字表示なし）。上部黒バーに「行名×列項目名」と締め状態・保存状態を常時表示。表は枠内で縦横スクロールし、見出し・行名は常時表示。ホイールで数値は不変、表を上下移動。Shift＋ホイールで表左右移動。"
+    + "【選択欄】選択欄のみ黄地＋赤太枠（十字表示なし）。現在地「行名×列項目名」は上部ツールバーの黒い表示、締め状態・保存状態はバックアップ読込の右に常時表示。表は枠内で縦横スクロールし、見出し・行名は常時表示。ホイールで数値は不変、表を上下移動。Shift＋ホイールで表左右移動。"
     + "【キー入力】Enter＝右横の次の入力可欄へ（灰色・合計は飛ばす。行末では次の行の先頭へ。Shift＋Enter＝逆順）。矢印キー＝上下左右の入力可欄へ移動。欄選択時は数字を全選択（そのまま打てば上書き）。"
     + "【警告】空欄時は「未入力」。不一致の警告は押すとその行・欄へ移動。不一致のまま印刷する場合は一度確認。"
     + "【特送別計】窓交付・不在留置欄（出・残）は2段入力：上段「特」＝特別送達別計（内数）、下段＝主数。別計は合計加算なし。別計＞主数なら赤表示＋警告、締めOK不可（保存可）。"
@@ -828,57 +847,57 @@ function statusChipsHtml(calc) {
   else if (!calc.hasAnyInput) chip = '<span class="pos-chip">未入力</span>';
   else chip = '<span class="pos-chip ok">全行一致</span>';
   chip += storageOk
-    ? '<span class="pos-chip">保存済</span>'
+    ? '<span class="pos-chip saved">保存済</span>'
     : '<span class="pos-chip bad">保存不可</span>';
   return chip;
 }
 function positionBarHtml(calc) {
   var label = activeCell
-    ? "<p data-pos-label=\"1\">" + esc(activeCell.label) + '<span class="x">×</span>' + esc(colPath(activeCell.c)) + "</p>"
-    : '<p class="placeholder" data-pos-label="1">セル選択で「行名×列名」を表示</p>';
-  return '<div class="position-bar no-print" aria-live="polite">' + label
-    + '<span class="pos-status" data-pos-status="1">' + statusChipsHtml(calc) + "</span></div>";
+    ? '<p class="pos-label" data-pos-label="1">' + esc(activeCell.label) + '<span class="x">×</span>' + esc(colPath(activeCell.c)) + "</p>"
+    : '<p class="pos-label placeholder" data-pos-label="1">現在地：未選択</p>';
+  return '<div class="position-bar" aria-live="polite">' + label + "</div>";
 }
-function sheetViewHtml() {
+function sheetViewHtml(tabsHtml) {
   var calc = sheetCalc(date);
   var todayStr = toDateString(new Date());
   var dayDiff = Math.round((new Date(date + "T00:00:00") - new Date(todayStr + "T00:00:00")) / 86400000);
   var rel = dayDiff === -1 ? "前日の票" : dayDiff === 1 ? "翌日の票"
     : dayDiff < -1 ? (-dayDiff) + "日前" : dayDiff > 1 ? dayDiff + "日後" : null;
+  /* 最上段1行：タイトル・日付・印鑑欄。印刷時は日付左・題名中央・印鑑欄右に戻る。 */
   var h = '<div class="form-head">'
-    + '<div class="no-print row-flex">'
+    + '<h1 class="form-title">書留 通常 郵便物出入票</h1>'
+    + '<div class="date-controls no-print">'
     + '<button type="button" class="btn btn-blue" data-action="prev-day" aria-label="前日の票へ">◀ 前日</button>'
     + '<input type="date" class="date-input" data-date-input="1" aria-label="日付" value="' + date + '">'
     + '<button type="button" class="btn btn-orange" data-action="next-day" aria-label="翌日の票へ">翌日 ▶</button>'
     + '<button type="button" class="btn' + (date === todayStr ? " btn-black" : "") + '" data-action="today" aria-label="今日の票へ">今日</button></div>'
-    + '<div><p class="form-date" style="margin:0">' + formatJapaneseDate(date) + "</p>"
+    + '<div class="form-date-wrap"><p class="form-date">' + formatJapaneseDate(date) + "</p>"
     + (rel ? '<span class="rel-badge no-print ' + (dayDiff < 0 ? "rel-past" : "rel-future") + '">' + rel + "</span>" : "")
     + "</div>"
-    + '<h1 class="form-title">書留 通常 郵便物出入票</h1>'
     + '<div class="approvals" aria-label="承認欄（局長・副部長・部長・課長・課長代理・早番・遅番）">'
     + APPROVALS.map(function (a) { return '<div><div class="ap-label">' + a + '</div><div class="ap-box"></div></div>'; }).join("")
     + "</div></div>";
   h += '<div class="banner no-print" data-banner="1" aria-live="polite">' + bannerHtml(calc) + "</div>";
-  h += '<div class="controls no-print row-flex">'
+  /* 2段目1行：タブ・操作ボタン・倍率・現在地（締め状態・保存済） */
+  h += '<div class="toolbar no-print">'
+    + tabsHtml
     + '<button type="button" class="btn btn-blue" data-action="carry-prev"><span class="btn-icon" aria-hidden="true">↩️</span>前日残を繰越</button>'
     + '<button type="button" class="btn btn-orange" data-action="carry-next"><span class="btn-icon" aria-hidden="true">↪️</span>残数を翌日へ繰越</button>'
     + '<button type="button" class="btn" data-action="print"><span class="btn-icon" aria-hidden="true">🖨️</span>印刷</button>'
     + '<button type="button" class="btn' + (designateMode ? " btn-black" : "") + '" data-action="toggle-designate" aria-pressed="' + designateMode + '">'
     + '<span class="btn-icon" aria-hidden="true">⬛</span>' + (designateMode ? "指定終了" : "灰色欄指定") + "</button>"
-    + '<label class="small bold"><span class="btn-icon" aria-hidden="true">🔍</span>倍率 '
+    + '<label class="scale-label"><span class="btn-icon" aria-hidden="true">🔍</span>倍率 '
     + '<select class="scale-select" data-scale-select="1" aria-label="表の表示倍率">'
     + SCALE_OPTIONS.map(function (o) {
         return '<option value="' + o + '"' + (scaleMode === o ? " selected" : "") + ">"
           + (o === "fit" ? "全体表示" : o + "%") + "</option>";
       }).join("")
     + "</select></label>"
-    + '<span class="small dim" data-save-state="1" aria-live="polite">'
-    + (storageOk ? "保存済" : '<span class="bold" style="color:#c0271d">保存不可：入力は画面上に保持</span>')
-    + "</span>"
     + '<button type="button" class="btn" data-action="export-backup"><span class="btn-icon" aria-hidden="true">💾</span>バックアップ書出</button>'
     + '<button type="button" class="btn" data-action="import-backup"><span class="btn-icon" aria-hidden="true">📂</span>バックアップ読込</button>'
     + '<input type="file" accept=".json,application/json" data-import-file="1" style="display:none" aria-label="バックアップファイルを選ぶ">'
-    + '<span class="backup-note">本ブラウザに保存。別PC移行・履歴削除前に書出。</span>'
+    + '<span class="status-box" data-pos-status="1" aria-live="polite">' + statusChipsHtml(calc) + "</span>"
+    + positionBarHtml(calc)
     + "</div>";
   if (pendingImport) {
     var days = Object.keys(pendingImport.sheets).length;
@@ -897,7 +916,6 @@ function sheetViewHtml() {
       + esc(pendingAction.confirmLabel) + "</button>"
       + '<button type="button" class="btn" data-action="cancel-pending"><span class="btn-icon" aria-hidden="true">✖️</span>取消</button></div></div>';
   }
-  h += positionBarHtml(calc);
   h += sheetTableHtml(calc);
   return h;
 }
@@ -1134,8 +1152,8 @@ function render() {
           + (view === t[0]) + '"><span class="btn-icon" aria-hidden="true">' + t[1] + "</span>" + t[2] + "</button>";
       }).join("") + "</div>";
   var body = view === "report" ? reportViewHtml()
-    : view === "summary" ? summaryViewHtml() : sheetViewHtml();
-  appEl.innerHTML = tabs + "<main>" + body + "</main>";
+    : view === "summary" ? summaryViewHtml() : sheetViewHtml(tabs);
+  appEl.innerHTML = (view === "sheet" ? "" : tabs) + "<main>" + body + "</main>";
   applyHighlight();
   applyScale();
 }
@@ -1181,7 +1199,7 @@ function selectCell(r, c, label) {
   activeCell = { r: r, c: c, label: label || ROWS[r] || "" };
   var labelEl = appEl.querySelector("[data-pos-label]");
   if (labelEl) {
-    labelEl.className = "";
+    labelEl.className = "pos-label";
     labelEl.innerHTML = esc(activeCell.label) + '<span class="x">×</span>' + esc(colPath(c));
   }
   applyHighlight();
