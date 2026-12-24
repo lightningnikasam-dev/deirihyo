@@ -21,16 +21,28 @@
   input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
   input[type="number"]::-webkit-outer-spin-button,
   input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-  .app { padding: 8px 8px 32px; }
-  @media (min-width: 640px) { .app { padding: 12px 16px 32px; } }
+  /* 表が主役：余白は最小限にし、文字・ボタンは上の細い帯にまとめる */
+  .app { padding: 4px 4px 12px; }
+  @media (min-width: 640px) { .app { padding: 4px 6px 12px; } }
+  /* 出入票画面は画面の高さいっぱいを使い、表が残りの高さを全部使う */
+  .app.sheet-mode {
+    display: flex; flex-direction: column;
+    height: 100vh;
+    height: calc(100dvh - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    padding-bottom: 4px;
+  }
+  .app.sheet-mode > main { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+  /* 全体表示のときは高さ固定を外し、縮小した表全体をページで見られるようにする */
+  .app.sheet-mode.fit-mode { height: auto; }
+  .app.sheet-mode.fit-mode > main { display: block; }
 
-  .tabs { display: flex; gap: 4px; margin-bottom: 8px; }
-  .tabs button { flex: 1; border: 2px solid #000; padding: 6px 8px; font-size: 14px; font-weight: 700; white-space: nowrap; }
+  .tabs { display: flex; gap: 4px; margin-bottom: 4px; }
+  .tabs button { flex: 1; min-height: 28px; border: 2px solid #000; padding: 2px 8px; font-size: 13px; font-weight: 700; white-space: nowrap; }
   .tabs button[aria-pressed="true"] { background: #000; color: #fff; }
-  @media (min-width: 640px) { .tabs { margin-bottom: 12px; } .tabs button { flex: none; padding: 8px 16px; font-size: 16px; } }
+  @media (min-width: 640px) { .tabs button { flex: none; padding: 2px 14px; font-size: 14px; } }
 
-  .btn { border: 2px solid #000; background: #fff; padding: 6px 10px; font-size: 13px; font-weight: 700; }
-  @media (min-width: 640px) { .btn { padding: 6px 12px; font-size: 14px; } }
+  .btn { min-height: 28px; border: 2px solid #000; background: #fff; padding: 2px 9px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .scale-select { min-height: 28px; border: 2px solid #000; border-radius: 999px; background: #fff; padding: 1px 6px; font-size: 13px; font-weight: 700; }
   .btn-blue { border-color: #2563eb; background: #dbeafe; color: #1e3a8a; }
   .btn-orange { border-color: #ea580c; background: #ffedd5; color: #7c2d12; }
   .btn-black { background: #000; color: #fff; }
@@ -38,89 +50,85 @@
   .btn-icon { font-size: 1.25em; line-height: 1; margin-right: 5px; vertical-align: -0.12em; }
   .tabs .btn-icon { font-size: 1.1em; margin-right: 3px; }
   @media (max-width: 639px) {
-    .tabs button { padding: 6px 4px; }
+    .tabs button { padding: 2px 4px; }
     .tabs button:nth-child(1) { flex: 0.85; }
     .tabs button:nth-child(2) { flex: 1.5; }
     .tabs button:nth-child(3) { flex: 0.85; }
   }
-  .row-flex { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-  @media (min-width: 640px) { .row-flex { gap: 8px; } }
-  .date-input { border: 1px solid #000; background: #fff; padding: 4px 6px; font-size: 14px; }
-  @media (min-width: 640px) { .date-input { padding: 4px 8px; font-size: 16px; } }
+  .row-flex { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  @media (min-width: 640px) { .row-flex { gap: 5px; } }
+  .date-input { min-height: 28px; border: 1px solid #000; background: #fff; padding: 1px 6px; font-size: 14px; }
   .dim { color: #5f6368; }
-  .small { font-size: 14px; }
+  .small { font-size: 13px; }
   .bold { font-weight: 700; }
-  .notice { margin-top: 8px; font-size: 14px; font-weight: 700; }
+  .notice { margin: 4px 0 0; font-size: 13px; font-weight: 700; }
 
-  .form-head { display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: 12px; row-gap: 8px; }
-  .form-date { padding-top: 6px; font-size: 14px; font-weight: 700; white-space: nowrap; }
-  @media (min-width: 640px) { .form-date { padding-top: 8px; font-size: 16px; } }
-  .rel-badge { display: inline-block; margin-top: 4px; border: 1px solid; border-radius: 999px; padding: 2px 8px; font-size: 12px; font-weight: 700; }
+  .form-head { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; row-gap: 4px; }
+  .form-date { display: inline; font-size: 14px; font-weight: 700; white-space: nowrap; }
+  .rel-badge { display: inline-block; margin-left: 6px; border: 1px solid; border-radius: 999px; padding: 0 7px; font-size: 11px; font-weight: 700; vertical-align: 2px; }
   .rel-past { border-color: #2563eb; background: #dbeafe; color: #1e3a8a; }
   .rel-future { border-color: #ea580c; background: #ffedd5; color: #7c2d12; }
-  .form-title { flex: 1; margin: 0; padding-top: 4px; text-align: center; font-size: 18px; letter-spacing: .05em; white-space: nowrap; }
-  @media (min-width: 640px) { .form-title { font-size: 24px; letter-spacing: .1em; } }
-  .approvals { display: none; overflow: hidden; border: 2px solid #000; border-radius: 12px; }
+  .form-title { flex: 1; margin: 0; text-align: center; font-size: 17px; letter-spacing: .05em; white-space: nowrap; }
+  @media (min-width: 640px) { .form-title { font-size: 19px; letter-spacing: .08em; } }
+  .approvals { display: none; overflow: hidden; border: 2px solid #000; border-radius: 8px; }
   @media (min-width: 640px) { .approvals { display: flex; } }
-  .approvals div { width: 44px; border-right: 1px solid #000; }
+  .approvals div { width: 40px; border-right: 1px solid #000; }
   .approvals div:last-child { border-right: 0; }
-  .approvals .ap-label { border-bottom: 1px solid #000; text-align: center; font-size: 10px; line-height: 16px; }
-  .approvals .ap-box { height: 36px; width: auto; border-right: 0; }
+  .approvals .ap-label { border-bottom: 1px solid #000; text-align: center; font-size: 9px; line-height: 13px; white-space: nowrap; }
+  .approvals .ap-box { height: 23px; width: auto; border-right: 0; }
 
-  .banner { margin-top: 8px; }
-  @media (min-width: 640px) { .banner { margin-top: 12px; } }
-  .banner-ok-big { border: 3px solid #1e7a34; border-radius: 24px; background: #1e7a34; color: #fff; padding: 8px 12px; text-align: center; box-shadow: 0 10px 24px rgba(0,0,0,.18); }
-  .banner-ok-big .big { font-size: 24px; font-weight: 700; letter-spacing: .1em; }
-  @media (min-width: 640px) { .banner-ok-big { padding: 12px; } .banner-ok-big .big { font-size: 30px; } }
-  .banner-ok-big .sub { display: block; margin-top: 4px; font-size: 14px; font-weight: 700; }
-  .banner-alert { border: 2px solid #c0271d; border-radius: 16px; background: #fdeceb; color: #c0271d; padding: 8px 12px; font-size: 14px; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
-  .banner-ok { border: 2px solid #1e7a34; border-radius: 16px; background: #e9f7ee; color: #1e7a34; padding: 8px 12px; font-size: 14px; font-weight: 700; }
-  .banner .banner-alert { margin-top: 8px; }
+  .banner { margin-top: 4px; }
+  .banner-ok-big { border: 2px solid #1e7a34; border-radius: 12px; background: #1e7a34; color: #fff; padding: 2px 12px; text-align: center; }
+  .banner-ok-big .big { font-size: 20px; font-weight: 700; letter-spacing: .1em; }
+  .banner-ok-big .sub { margin-left: 10px; font-size: 13px; font-weight: 700; }
+  .banner-alert { border: 2px solid #c0271d; border-radius: 12px; background: #fdeceb; color: #c0271d; padding: 3px 10px; font-size: 13px; font-weight: 700; }
+  .banner-ok { border: 2px solid #1e7a34; border-radius: 12px; background: #e9f7ee; color: #1e7a34; padding: 3px 10px; font-size: 13px; font-weight: 700; }
+  .banner .banner-alert { margin-top: 4px; }
   .banner > .banner-alert:first-child { margin-top: 0; }
-  .banner-empty { border: 2px dashed #9aa0a6; border-radius: 16px; background: #f3f3f3; color: #5f6368; padding: 8px 12px; font-size: 14px; font-weight: 700; text-align: center; }
+  .banner-empty { border: 2px dashed #9aa0a6; border-radius: 12px; background: #f3f3f3; color: #5f6368; padding: 3px 10px; font-size: 13px; font-weight: 700; text-align: center; }
   .banner-alert button { min-height: 0; border: 0; background: none; padding: 2px 1px; font: inherit; font-weight: 800; color: inherit; text-decoration: underline; text-underline-offset: 3px; border-radius: 6px; }
   .banner-alert button:hover, .banner-alert button:focus-visible { background: #fff; }
 
-  .controls { margin-top: 8px; }
-  @media (min-width: 640px) { .controls { margin-top: 12px; } }
-  .confirm-box { margin-top: 8px; border: 2px solid #c0271d; border-radius: 16px; background: #fdeceb; padding: 8px 12px; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
-  .confirm-box p { margin: 0; font-size: 14px; font-weight: 700; color: #c0271d; }
-  .confirm-box .row-flex { margin-top: 8px; }
-  .designate-note { margin-top: 12px; border: 2px solid #000; border-radius: 16px; background: #fff3c4; padding: 8px 12px; font-size: 14px; font-weight: 700; }
-  .backup-note { font-size: 13px; color: #5f6368; }
+  .controls { margin-top: 4px; }
+  .confirm-box { margin-top: 4px; border: 2px solid #c0271d; border-radius: 12px; background: #fdeceb; padding: 6px 10px; }
+  .confirm-box p { margin: 0; font-size: 13px; font-weight: 700; color: #c0271d; }
+  .confirm-box .row-flex { margin-top: 6px; }
+  .designate-note { margin-top: 4px; border: 2px solid #000; border-radius: 12px; background: #fff3c4; padding: 4px 10px; font-size: 13px; font-weight: 700; }
+  .backup-note { font-size: 11px; color: #5f6368; }
 
-  .position-bar { position: sticky; top: 0; z-index: 40; margin-top: 8px; min-height: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 12px; row-gap: 2px; border: 2px solid #000; border-radius: 24px; background: #1a1a1a; color: #fff; padding: 4px 16px; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
-  .pos-status { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .pos-chip { border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 800; white-space: nowrap; background: #3a3a3a; color: #e8e8e8; }
+  .position-bar { position: sticky; top: 0; z-index: 40; margin-top: 4px; min-height: 34px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 12px; row-gap: 2px; border: 2px solid #000; border-radius: 12px; background: #1a1a1a; color: #fff; padding: 2px 12px; }
+  .pos-status { display: inline-flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .pos-chip { border-radius: 999px; padding: 1px 9px; font-size: 12px; font-weight: 800; white-space: nowrap; background: #3a3a3a; color: #e8e8e8; }
   .pos-chip.ok { background: #1e7a34; color: #fff; }
   .pos-chip.bad { background: #c0271d; color: #fff; }
-  @media (min-width: 640px) { .position-bar { margin-top: 12px; min-height: 48px; padding: 6px 20px; } }
-  .position-bar p { margin: 0; font-size: 18px; line-height: 1.35; font-weight: 800; }
-  @media (min-width: 640px) { .position-bar p { font-size: 20px; } }
-  .position-bar .x { margin: 0 8px; color: #ff9d94; }
-  .position-bar .placeholder { font-size: 14px; font-weight: 700; color: #cfcfcf; }
-  @media (min-width: 640px) { .position-bar .placeholder { font-size: 16px; } }
+  .position-bar p { margin: 0; font-size: 16px; line-height: 1.3; font-weight: 800; }
+  @media (min-width: 640px) { .position-bar p { font-size: 17px; } }
+  .position-bar .x { margin: 0 7px; color: #ff9d94; }
+  .position-bar .placeholder { font-size: 13px; font-weight: 700; color: #cfcfcf; }
 
-  /* 表の中で縦横スクロールさせる。見出し（thead）と行名は sticky で常時表示。 */
-  .sheet-scroll { margin-top: 8px; overflow: auto; max-height: max(320px, calc(100dvh - 280px)); overscroll-behavior: contain; border: 2px solid #000; border-radius: 18px; box-shadow: 0 10px 28px rgba(0,0,0,.1); }
-  @media (max-width: 639px) { .sheet-scroll { max-height: max(300px, calc(100dvh - 340px)); } }
-  .sheet-table { table-layout: fixed; width: 3104px; min-width: 3104px; max-width: 3104px; border-collapse: collapse; }
-  .sheet-table th, .sheet-table td { overflow: hidden; min-width: 0; border: 1px solid #000; text-align: center; vertical-align: middle; padding: 0; scroll-margin-top: 96px; scroll-margin-left: 120px; }
+  /* 表の中で縦横スクロールさせる。見出し（thead）と行名は sticky で常時表示。
+     出入票画面では上の帯を除いた画面の高さを全部表に使う（flex）。 */
+  .sheet-scroll { margin-top: 4px; overflow: auto; overscroll-behavior: contain; border: 2px solid #000; border-radius: 10px; }
+  .app.sheet-mode .sheet-scroll { flex: 1 1 auto; min-height: 140px; }
+  .app.sheet-mode.fit-mode .sheet-scroll { flex: none; }
+  .sheet-table { table-layout: fixed; width: 3324px; min-width: 3324px; max-width: 3324px; border-collapse: collapse; }
+  .sheet-table th, .sheet-table td { overflow: hidden; min-width: 0; border: 1px solid #000; text-align: center; vertical-align: middle; padding: 0; scroll-margin-top: 110px; scroll-margin-left: 128px; }
   .sheet-table thead th { position: sticky; z-index: 20; font-weight: 700; padding: 0 2px; }
-  .sheet-table thead tr:nth-child(1) { height: 26px; }
-  .sheet-table thead tr:nth-child(2) { height: 30px; }
-  .sheet-table thead tr:nth-child(1) th { top: 0; background: #e8e8e8; font-size: 13px; }
-  .sheet-table thead tr:nth-child(2) th { top: 26px; background: #f3f3f3; font-size: 12px; }
-  .sheet-table thead tr:nth-child(3) th { top: 56px; background: #fff; font-size: 12px; }
-  .sheet-table thead th.sheet-corner { left: 0; z-index: 40; min-width: 112px; }
+  .sheet-table thead tr:nth-child(1) { height: 28px; }
+  .sheet-table thead tr:nth-child(2) { height: 32px; }
+  .sheet-table thead tr:nth-child(1) th { top: 0; background: #e8e8e8; font-size: 14px; }
+  .sheet-table thead tr:nth-child(2) th { top: 28px; background: #f3f3f3; font-size: 13px; }
+  .sheet-table thead tr:nth-child(3) th { top: 60px; background: #fff; font-size: 13px; }
+  .sheet-table thead th.sheet-corner { left: 0; z-index: 40; min-width: 120px; }
   .sheet-table thead tr:nth-child(3) th,
   .sheet-table thead th[rowspan="2"],
   .sheet-table thead th[rowspan="3"] { border-bottom: 3px solid #000; }
   .sheet-table thead th { box-shadow: 0 6px 6px -5px rgba(0,0,0,.45); }
   .sheet-table tbody tr { height: 44px; }
+  @media (min-width: 640px) { .sheet-table tbody tr { height: 48px; } }
   .sheet-table tbody th[scope="row"] {
-    position: sticky; left: 0; z-index: 10; min-width: 112px; background: #fff;
-    padding: 0 6px; text-align: left; font-size: 13px; font-weight: 700; white-space: nowrap;
+    position: sticky; left: 0; z-index: 10; min-width: 120px; background: #fff;
+    padding: 0 6px; text-align: left; font-size: 14px; font-weight: 700; white-space: nowrap;
     border-right: 3px solid #000; box-shadow: 6px 0 6px -5px rgba(0,0,0,.45);
   }
   .sheet-table tbody th[scope="row"].bad-label { color: #c0271d; }
@@ -131,10 +139,12 @@
   .sheet-table tr.total-row th[scope="row"] { background: #f2f2f2; }
   .sheet-table tr.carry-bad th[scope="row"] { background: #fdeceb; }
   .thick-bottom { border-bottom: 3px solid #000 !important; }
-  .v-text { display: inline-block; font-size: 11px; line-height: 1.25; letter-spacing: .1em; writing-mode: vertical-rl; }
+  .v-text { display: inline-block; font-size: 12px; line-height: 1.15; letter-spacing: .08em; writing-mode: vertical-rl; }
   .cell-input { height: 44px; width: 100%; min-width: 0; border: 0; background: transparent; text-align: center; font-size: 16px; outline: none; padding: 0; }
+  @media (min-width: 640px) { .cell-input { height: 48px; font-size: 18px; } }
   td.grey-cell { background: #b8b8b8; }
-  td.total-cell { background: #f2f2f2; font-size: 14px; font-weight: 700; }
+  td.total-cell { background: #f2f2f2; font-size: 15px; font-weight: 700; }
+  @media (min-width: 640px) { td.total-cell { font-size: 16px; } }
   td.total-cell.bad { background: #fdeceb; color: #c0271d; }
   /* 選択中のセルだけを示す（行・列全体の十字表示はしない） */
   td.hl-active { background: #ffd54f; outline: 3px solid #c0271d; outline-offset: -3px; }
@@ -146,10 +156,16 @@
   .sub-top { display: flex; align-items: center; justify-content: center; gap: 2px; border-bottom: 1px dotted #9aa0a6; height: 20px; }
   .sub-top .toku { font-size: 10px; font-weight: 700; color: #5f6368; }
   td.sub-bad .sub-top .toku { color: #c0271d; }
-  .sub-input { height: 20px; min-height: 20px; width: 36px; min-width: 0; border: 0; background: transparent; text-align: center; font-size: 12px; outline: none; padding: 0; }
+  .sub-input { height: 20px; min-height: 20px; width: 38px; min-width: 0; border: 0; background: transparent; text-align: center; font-size: 12px; outline: none; padding: 0; }
   td.sub-bad .sub-input { font-weight: 700; color: #c0271d; }
   .main-input { height: 24px; min-height: 24px; width: 100%; min-width: 0; border: 0; background: transparent; text-align: center; font-size: 16px; outline: none; padding: 0; }
   .designate-btn { height: 44px; width: 100%; min-width: 0; border: 0; border-radius: 0; text-align: center; font-size: 16px; padding: 0; }
+  @media (min-width: 640px) {
+    .sub-top { height: 22px; }
+    .sub-input { height: 22px; min-height: 22px; font-size: 13px; }
+    .main-input { height: 26px; min-height: 26px; font-size: 18px; }
+    .designate-btn { height: 48px; font-size: 17px; }
+  }
   .designate-btn.is-grey { background: #666; color: #fff; }
   .designate-btn.is-open { background: #eaf4ff; outline: 2px dashed #5b8def; outline-offset: -2px; }
   .designate-btn.is-open.hl-active { background: #ffd54f; outline: 3px solid #c0271d; outline-offset: -3px; }
@@ -176,7 +192,7 @@
   table.plain .lbl { text-align: left; white-space: nowrap; }
   table.plain tr.bold-row { background: #f2f2f2; font-weight: 700; }
   .table-scroll { overflow-x: auto; }
-  .view-title { margin: 12px 0 0; font-size: 20px; }
+  .view-title { margin: 6px 0 0; font-size: 19px; }
   .view-title .sub { margin-left: 8px; font-size: 14px; font-weight: 400; color: #5f6368; }
   .empty-note { margin-top: 12px; border: 1px solid #000; border-radius: 16px; background: #fff; padding: 16px 12px; font-size: 16px; line-height: 1.75; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
   .data-note { border: 2px solid #1e7a34; border-radius: 16px; background: #e9f7ee; color: #1e7a34; padding: 8px 12px; font-size: 16px; font-weight: 700; }
@@ -201,9 +217,9 @@
   .print-only { display: none; }
 
   @media (orientation: landscape) and (max-height: 540px) {
-    .app { padding-left: max(4px, env(safe-area-inset-left)); padding-right: max(4px, env(safe-area-inset-right)); padding-bottom: 12px; }
-    .position-bar { min-height: 36px; padding-top: 4px; padding-bottom: 4px; }
-    .position-bar p { font-size: 17px; }
+    .app { padding-left: max(4px, env(safe-area-inset-left)); padding-right: max(4px, env(safe-area-inset-right)); }
+    .position-bar { min-height: 30px; }
+    .position-bar p { font-size: 15px; }
   }
 
   @page { size: A3 landscape; margin: 8mm; }
@@ -213,9 +229,24 @@
     .no-print { display: none !important; }
     .print-only { display: block; }
     .app { padding: 0 !important; }
-    .approvals { display: flex !important; }
+    /* 画面用の高さ固定・縮小した見出しは印刷では元に戻す（印刷の形は従来どおり） */
+    .app.sheet-mode { display: block; height: auto; }
+    .app.sheet-mode > main { display: block; }
+    .form-head { align-items: flex-start; }
+    .form-date { font-size: 16px; }
+    .form-title { font-size: 24px; letter-spacing: .1em; }
+    .approvals { display: flex !important; border-radius: 12px; }
+    .approvals div { width: 44px; }
+    .approvals .ap-label { font-size: 10px; line-height: 16px; }
+    .approvals .ap-box { height: 36px; }
     .sheet-scroll { overflow: visible !important; max-height: none !important; border-radius: 0 !important; box-shadow: none !important; }
-    .sheet-table { font-size: 9px; zoom: 0.488 !important; }
+    .sheet-table { font-size: 9px; zoom: 0.455 !important; }
+    .sheet-table tbody tr { height: 44px; }
+    .cell-input { height: 44px; font-size: 16px; }
+    .sub-top { height: 20px; }
+    .sub-input { height: 20px; min-height: 20px; font-size: 12px; }
+    .main-input { height: 24px; min-height: 24px; font-size: 16px; }
+    .designate-btn { height: 44px; font-size: 16px; }
     .sheet-table th { position: static !important; box-shadow: none !important; }
     td.hl-active, .designate-btn.hl-active { outline: none !important; }
     td.hl-active:not(.grey-cell):not(.total-cell) { background: transparent !important; }
@@ -495,7 +526,17 @@ var view = "sheet";
 var date = toDateString(new Date());
 var month = date.slice(0, 7);
 var designateMode = false;
-var fitMode = false;
+/* 表の表示倍率：標準は60%。選択はこのブラウザに保存する（数値データとは別キー）。
+   "fit" は全体表示（画面幅に合わせる）。 */
+var SCALE_KEY = "shuryu-deirihyo-github-scale-v1";
+var SCALE_OPTIONS = ["50", "60", "70", "80", "100", "fit"];
+var scaleMode = (function () {
+  try {
+    var saved = window.localStorage.getItem(SCALE_KEY);
+    if (SCALE_OPTIONS.indexOf(saved) >= 0) return saved;
+  } catch (e) { /* 保存が使えない環境では標準の60% */ }
+  return "60";
+})();
 var activeCell = null;
 var notice = null;
 var pendingImport = null;
@@ -681,8 +722,8 @@ function totalRowHtml(label, subLabel, rowId, kind, calc) {
   return h + "</tr>";
 }
 function sheetTableHtml(calc) {
-  var h = '<div class="sheet-scroll"><table class="sheet-table"><colgroup><col style="width:112px">';
-  for (var c = 1; c <= 53; c++) h += '<col style="width:' + (TOTAL_COLS[c] ? 64 : 56) + 'px">';
+  var h = '<div class="sheet-scroll"><table class="sheet-table"><colgroup><col style="width:120px">';
+  for (var c = 1; c <= 53; c++) h += '<col style="width:' + (TOTAL_COLS[c] ? 68 : 60) + 'px">';
   h += "</colgroup>" + theadHtml() + "<tbody>";
   var mismatchRows = {};
   calc.mismatches.forEach(function (m) { mismatchRows[m.row - 1] = true; });
@@ -774,7 +815,7 @@ function sheetTableHtml(calc) {
     + "【キー入力】Enter＝右横の次の入力可欄へ（灰色・合計は飛ばす。行末では次の行の先頭へ。Shift＋Enter＝逆順）。矢印キー＝上下左右の入力可欄へ移動。欄選択時は数字を全選択（そのまま打てば上書き）。"
     + "【警告】空欄時は「未入力」。不一致の警告は押すとその行・欄へ移動。不一致のまま印刷する場合は一度確認。"
     + "【特送別計】窓交付・不在留置欄（出・残）は2段入力：上段「特」＝特別送達別計（内数）、下段＝主数。別計は合計加算なし。別計＞主数なら赤表示＋警告、締めOK不可（保存可）。"
-    + "【全体表示】表全体を画面幅まで縮小。確認用。入力は「通常表示」復帰後推奨（縮小中も入力可）。印刷形式不変。"
+    + "【倍率】表だけの表示倍率（標準60%）。50%・60%・70%・80%・100%・全体表示（画面幅に合わせる）から選択、選択は本ブラウザに保存。上のボタンや警告は元の大きさ。印刷形式不変。"
     + "【保存】数値・欄指定・前年入力は本ブラウザ内に保存、月報も保持。別PC・別ブラウザと非共有。履歴・サイトデータ削除で消失。区切り毎に「バックアップ書出」推奨。読込時は現数値を置換。手動繰越の上書き・数値のある欄の灰色化は確認付き。"
     + "</p></details></div>";
   return h;
@@ -805,7 +846,7 @@ function sheetViewHtml() {
   var rel = dayDiff === -1 ? "前日の票" : dayDiff === 1 ? "翌日の票"
     : dayDiff < -1 ? (-dayDiff) + "日前" : dayDiff > 1 ? dayDiff + "日後" : null;
   var h = '<div class="form-head">'
-    + '<div class="no-print row-flex" style="padding-top:4px">'
+    + '<div class="no-print row-flex">'
     + '<button type="button" class="btn btn-blue" data-action="prev-day" aria-label="前日の票へ">◀ 前日</button>'
     + '<input type="date" class="date-input" data-date-input="1" aria-label="日付" value="' + date + '">'
     + '<button type="button" class="btn btn-orange" data-action="next-day" aria-label="翌日の票へ">翌日 ▶</button>'
@@ -824,12 +865,16 @@ function sheetViewHtml() {
     + '<button type="button" class="btn" data-action="print"><span class="btn-icon" aria-hidden="true">🖨️</span>印刷</button>'
     + '<button type="button" class="btn' + (designateMode ? " btn-black" : "") + '" data-action="toggle-designate" aria-pressed="' + designateMode + '">'
     + '<span class="btn-icon" aria-hidden="true">⬛</span>' + (designateMode ? "指定終了" : "灰色欄指定") + "</button>"
-    + '<button type="button" class="btn' + (fitMode ? " btn-black" : "") + '" data-action="toggle-fit" aria-pressed="' + fitMode + '">'
-    + '<span class="btn-icon" aria-hidden="true">🔍</span>' + (fitMode ? "通常表示" : "全体表示") + "</button>"
+    + '<label class="small bold"><span class="btn-icon" aria-hidden="true">🔍</span>倍率 '
+    + '<select class="scale-select" data-scale-select="1" aria-label="表の表示倍率">'
+    + SCALE_OPTIONS.map(function (o) {
+        return '<option value="' + o + '"' + (scaleMode === o ? " selected" : "") + ">"
+          + (o === "fit" ? "全体表示" : o + "%") + "</option>";
+      }).join("")
+    + "</select></label>"
     + '<span class="small dim" data-save-state="1" aria-live="polite">'
     + (storageOk ? "保存済" : '<span class="bold" style="color:#c0271d">保存不可：入力は画面上に保持</span>')
-    + "</span></div>";
-  h += '<div class="controls no-print row-flex" style="margin-top:6px">'
+    + "</span>"
     + '<button type="button" class="btn" data-action="export-backup"><span class="btn-icon" aria-hidden="true">💾</span>バックアップ書出</button>'
     + '<button type="button" class="btn" data-action="import-backup"><span class="btn-icon" aria-hidden="true">📂</span>バックアップ読込</button>'
     + '<input type="file" accept=".json,application/json" data-import-file="1" style="display:none" aria-label="バックアップファイルを選ぶ">'
@@ -1081,6 +1126,8 @@ function reportViewHtml() {
 /* ---------------- 描画と操作 ---------------- */
 var appEl = document.getElementById("app");
 function render() {
+  /* 出入票画面だけ画面の高さいっぱいを表に使う（全体表示時は高さ固定を外す） */
+  appEl.className = "app" + (view === "sheet" ? " sheet-mode" + (scaleMode === "fit" ? " fit-mode" : "") : "");
   var tabs = '<div class="tabs no-print" role="group" aria-label="画面切替">'
     + [["sheet","📋","出入票"],["summary","☀️🌙","午前・午後集計"],["report","📊","月報"]].map(function (t) {
         return '<button type="button" data-action="tab" data-view="' + t[0] + '" aria-pressed="'
@@ -1090,17 +1137,22 @@ function render() {
     : view === "summary" ? summaryViewHtml() : sheetViewHtml();
   appEl.innerHTML = tabs + "<main>" + body + "</main>";
   applyHighlight();
-  applyFit();
+  applyScale();
 }
-/* 全体表示：表だけを画面幅に収まる倍率まで縮小する（上のボタンや警告は元の大きさ）。
-   印刷時は @media print の zoom が !important で優先されるので印刷の形は変わらない。 */
-function applyFit() {
+/* 倍率：表だけを選択倍率（標準60%）で表示する。全体表示は画面幅に収まる倍率まで縮小。
+   上のボタンや警告は元の大きさ。印刷時は @media print の zoom が !important で
+   優先されるので、画面倍率によらず印刷の形は変わらない。 */
+function applyScale() {
   var box = appEl.querySelector(".sheet-scroll");
   var table = appEl.querySelector(".sheet-table");
   if (!box || !table) return;
+  if (scaleMode !== "fit") {
+    box.style.maxHeight = "";
+    table.style.zoom = String(Number(scaleMode) / 100);
+    return;
+  }
   /* 全体表示では高さ制限も外し、表全体が見えるようにする */
-  box.style.maxHeight = fitMode ? "none" : "";
-  if (!fitMode) { table.style.zoom = ""; return; }
+  box.style.maxHeight = "none";
   table.style.zoom = "";
   var tableWidth = table.offsetWidth;
   var avail = box.clientWidth;
@@ -1108,7 +1160,7 @@ function applyFit() {
   var factor = Math.floor((avail / tableWidth) * 1000) / 1000;
   table.style.zoom = String(factor);
 }
-window.addEventListener("resize", applyFit);
+window.addEventListener("resize", applyScale);
 function applyHighlight() {
   /* 選択中のセルだけを示す。行・列全体の十字表示はしない。 */
   var i, els;
@@ -1375,6 +1427,14 @@ appEl.addEventListener("change", function (e) {
     if (t.value) { month = t.value; prevYearStatus = null; prevYearError = null; render(); }
     return;
   }
+  if (t.getAttribute("data-scale-select")) {
+    if (SCALE_OPTIONS.indexOf(t.value) >= 0) {
+      scaleMode = t.value;
+      try { window.localStorage.setItem(SCALE_KEY, scaleMode); } catch (err) { /* 保存不可でも表示は切り替える */ }
+      render();
+    }
+    return;
+  }
   if (t.getAttribute("data-import-file")) {
     var file = t.files && t.files[0];
     if (!file) return;
@@ -1586,9 +1646,6 @@ appEl.addEventListener("click", function (e) {
     window.print();
   } else if (action === "toggle-designate") {
     designateMode = !designateMode;
-    render();
-  } else if (action === "toggle-fit") {
-    fitMode = !fitMode;
     render();
   } else if (action === "toggle-grey") {
     requestToggleGrey(btn);
