@@ -17,7 +17,7 @@
   button, select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; font: inherit; }
   button { border-radius: 999px; cursor: pointer; background: #fff; color: #1a1a1a; }
   button:disabled { opacity: .5; cursor: default; }
-  input[type="date"], input[type="month"] { border-radius: 12px; }
+  input[type="date"], input[type="month"] { border-radius: 999px; }
   input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
   input[type="number"]::-webkit-outer-spin-button,
   input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
@@ -53,35 +53,59 @@
   .btn-weak { border: 1px solid #b6bcc2; background: #fafafa; color: #5f6368; font-weight: 600; }
   .btn-weak .btn-icon { opacity: .65; }
   .btn-weak:hover, .btn-weak:focus-visible { border-color: #5f6368; background: #fff; color: #1a1a1a; }
+  /* バックアップは1ボタン＋小さなメニュー（書出／読込）。メニューは重ねて出すので
+     右の締め状態表示など周りの位置は動かない。 */
+  .backup-wrap { position: relative; display: inline-flex; flex: none; }
+  .backup-menu {
+    position: absolute; top: calc(100% + 4px); left: 0; z-index: 60;
+    display: flex; flex-direction: column; gap: 2px; min-width: 128px;
+    padding: 4px; border: 2px solid #000; border-radius: 12px; background: #fff;
+    box-shadow: 0 8px 20px rgba(0,0,0,.22);
+  }
+  .backup-menu button {
+    min-height: 30px; border: 0; border-radius: 8px; background: #fff;
+    padding: 4px 10px; text-align: left; font-size: 13px; font-weight: 700; white-space: nowrap;
+  }
+  .backup-menu button:hover, .backup-menu button:focus-visible { background: #f0f0f0; }
   .tool-sep { flex: none; width: 0; height: 20px; margin: 0 2px; border-left: 2px solid #d8d8d8; }
   @media (max-width: 639px) { .tool-sep { display: none; } }
   .tabs .btn-icon { font-size: 1.1em; margin-right: 3px; }
   @media (max-width: 639px) {
     .tabs button { padding: 2px 4px; }
-    .tabs button:nth-child(1) { flex: 0.85; }
-    .tabs button:nth-child(2) { flex: 1.5; }
-    .tabs button:nth-child(3) { flex: 0.85; }
   }
+  /* 集計タブの中の切替（午前・午後／月報）。メインタブより一段小さくして上下関係を分ける */
+  .subtabs { margin: 5px 0 8px; }
+  .subtabs button { min-height: 26px; padding: 2px 14px; font-size: 13px; }
   .row-flex { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
   @media (min-width: 640px) { .row-flex { gap: 5px; } }
-  .date-input { min-height: 24px; border: 1px solid #000; background: #fff; padding: 0 4px; font-size: 13px; }
+  .date-input { min-height: 24px; border: 2px solid #000; background: #fff; padding: 0 8px; font-size: 13px; font-weight: 700; }
   .dim { color: #5f6368; }
   .small { font-size: 13px; }
   .bold { font-weight: 700; }
   .notice { margin: 3px 0 0; font-size: 12px; font-weight: 700; }
 
-  /* 最上段：タイトル〜日付〜印鑑欄をひとまとまりで中央に（画面では小さく、折り返しも中央） */
-  .form-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 10px; row-gap: 3px; }
-  .form-title { flex: none; margin: 0; text-align: center; font-size: 15px; letter-spacing: .03em; white-space: nowrap; }
-  @media (min-width: 640px) { .form-title { font-size: 17px; } }
+  /* 最上段：タイトル〜日付〜印鑑欄をひとまとまりで中央に（折り返しも中央）。
+     タイトルは票の題名らしく大きく、文字間隔を均等に開けて日付欄と高さをそろえる。 */
+  .form-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 18px; row-gap: 4px; padding: 4px 0 2px; }
+  .form-title { flex: none; margin: 0; text-align: center; font-size: 22px; font-weight: 800; line-height: 1.2; letter-spacing: .14em; white-space: nowrap; }
+  @media (min-width: 640px) { .form-title { font-size: 28px; } }
   .date-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 3px; }
+  .date-controls .btn { min-height: 28px; }
+  /* 日付と曜日は1つの枠にまとめる（曜日だけ枠の外に離れないように）。
+     枠の高さ・太さ・丸みは前日／翌日／今日ボタンと揃える。 */
+  .date-box { display: inline-flex; align-items: stretch; height: 28px; overflow: hidden; border: 2px solid #000; border-radius: 999px; background: #fff; }
+  .date-box:focus-within { outline: 2px solid #2563eb; outline-offset: 1px; }
+  .date-box .date-input { min-height: 0; height: 100%; border: 0; border-radius: 0; padding: 0 2px 0 10px; }
+  .date-box .date-input:focus { outline: none; }
+  .weekday-chip { display: inline-flex; align-items: center; border-left: 1px solid #d8d8d8; background: #f3f3f3; padding: 0 10px 0 8px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+  .weekday-chip.sun { background: #fdeceb; color: #c0271d; }
+  .weekday-chip.sat { background: #e3ebfb; color: #1d4ed8; }
   .form-date-wrap { display: inline-flex; align-items: center; column-gap: 6px; }
-  /* 日付は日付入力欄と重なるため、画面では曜日だけ出し、正式な日付は印刷に出す */
+  /* 相対表示（前日の票など）が無いときは、画面では空の枠を出さない（印刷の日付は出す） */
+  .form-date-wrap.no-rel { display: none; }
+  /* 日付は日付入力欄と重なるため、画面では出さず、正式な日付は印刷に出す */
   .form-date { display: none; margin: 0; font-size: 12px; font-weight: 700; white-space: nowrap; }
-  .weekday-chip { border: 1px solid #000; border-radius: 999px; background: #fff; padding: 0 8px; font-size: 12px; line-height: 1.7; font-weight: 800; white-space: nowrap; }
-  .weekday-chip.sun { border-color: #c0271d; color: #c0271d; }
-  .weekday-chip.sat { border-color: #1d4ed8; color: #1d4ed8; }
-  .rel-badge { display: inline-block; border: 1px solid; border-radius: 999px; padding: 0 7px; font-size: 11px; line-height: 1.7; font-weight: 700; white-space: nowrap; }
+  .rel-badge { display: inline-flex; align-items: center; min-height: 28px; border: 2px solid; border-radius: 999px; padding: 0 9px; font-size: 12px; font-weight: 700; white-space: nowrap; }
   .rel-past { border-color: #2563eb; background: #dbeafe; color: #1e3a8a; }
   .rel-future { border-color: #ea580c; background: #ffedd5; color: #7c2d12; }
   /* 印鑑欄は画面では読めない大きさのため出さず、印刷にだけ出す */
@@ -136,7 +160,7 @@
   .summary-strip .sum-diff.ok { color: #7ee2a0; }
   .summary-strip .sum-diff.ok b { color: #7ee2a0; }
   .summary-strip .sum-diff.bad { background: #c0271d; color: #fff; }
-  /* 締め状態・保存済：バックアップ読込のすぐ右にコンパクトに（専用の行は作らない） */
+  /* 締め状態・保存済：バックアップボタンのすぐ右にコンパクトに（専用の行は作らない） */
   .status-box { display: inline-flex; align-items: center; gap: 3px; flex: none; }
   .status-box .pos-chip { font-size: 12px; line-height: 1.5; padding: 1px 10px; background: #ececec; color: #555; }
   .status-box .pos-chip.ok { background: #1e7a34; color: #fff; font-size: 13px; padding: 1px 12px; }
@@ -191,7 +215,7 @@
   td.total-cell.bad.hl-active { background: #ffb08a; }
   td.sub-bad { background: #fdeceb !important; }
   .sub-top { display: flex; align-items: center; justify-content: center; gap: 2px; border-bottom: 1px dotted #9aa0a6; height: 23px; }
-  .sub-top .toku { font-size: 12px; font-weight: 700; color: #5f6368; }
+  .sub-top .toku { font-size: 13px; font-weight: 900; color: #000; }
   td.sub-bad .sub-top .toku { color: #c0271d; }
   .sub-input { height: 23px; min-height: 23px; width: 40px; min-width: 0; border: 0; background: transparent; text-align: center; font-size: 15px; outline: none; padding: 0; }
   td.sub-bad .sub-input { font-weight: 700; color: #c0271d; }
@@ -208,7 +232,7 @@
   .designate-btn.is-open.hl-active { background: #ffd54f; outline: 3px solid #c0271d; outline-offset: -3px; }
   .designate-btn.is-grey.hl-active { background: #8a6d1f; outline: 3px solid #c0271d; outline-offset: -3px; }
   .designate-btn .sub-note { font-size: 12px; }
-  .total-content-sub { display: block; font-size: 12px; line-height: 1.25; font-weight: 400; color: #5f6368; }
+  .total-content-sub { display: block; font-size: 12px; line-height: 1.25; font-weight: 700; color: #000; }
   .total-content-main { display: block; line-height: 1.25; }
   /* 列グループの色分け（画面のみ。印刷では下の @media print で元に戻す）
      入＝青／差立＝緑／配達＝黄／窓交付＝紫／出合計＝濃紫／残＝青緑。合計列は少し濃く。 */
@@ -265,9 +289,9 @@
   .ampm-sub { display: block; font-size: 10px; line-height: 1.15; font-weight: 700; letter-spacing: .18em; }
   .row-am .ampm-sub { color: #9a6206; }
   .row-pm .ampm-sub { color: #3d5a7a; }
-  /* 空欄の「特」は薄く（入力済み・選択中・超過時は濃く戻る） */
-  td.sub-empty .sub-top { border-bottom-color: #e3e6ea; }
-  td.sub-empty .sub-top .toku { color: #ccd1d8; font-weight: 400; }
+  /* 空欄でも「特」は濃く表示する（見えないため薄表示にしない） */
+  td.sub-empty .sub-top { border-bottom-color: #9aa0a6; }
+  td.sub-empty .sub-top .toku { color: #000; font-weight: 900; }
   .sheet-table td:focus-within .sub-top .toku,
   .sheet-table td.hl-active .sub-top .toku { color: #1a1a1a; }
   details.help { margin-top: 8px; padding: 0 4px 8px; }
@@ -329,10 +353,11 @@
     /* 画面用の高さ固定・縮小した見出しは印刷では元に戻す（印刷の形は従来どおり） */
     .app.sheet-mode { display: block; height: auto; }
     .app.sheet-mode > main { display: block; }
-    .form-head { align-items: flex-start; justify-content: flex-start; }
+    .form-head { align-items: flex-start; justify-content: flex-start; padding: 0; }
     .form-date-wrap { order: -1; }
+    .form-date-wrap.no-rel { display: inline-flex; }
     .form-date { display: block; font-size: 16px; }
-    .form-title { order: 0; flex: 1; text-align: center; font-size: 24px; letter-spacing: .1em; }
+    .form-title { order: 0; flex: 1; text-align: center; font-size: 28px; letter-spacing: .16em; }
     .approvals { order: 1; display: flex !important; margin-left: 0; border-radius: 12px; }
     .approvals div { width: 44px; }
     .approvals .ap-label { font-size: 10px; line-height: 16px; }
@@ -386,7 +411,7 @@
     .sheet-table th.total-emphasis, .sheet-table td.total-emphasis { border: 3px solid #000; }
     .designate-btn.is-open { background: #eaf4ff; }
     td.sub-empty .sub-top { border-bottom-color: #9aa0a6; }
-    td.sub-empty .sub-top .toku { color: #5f6368; font-weight: 700; }
+    td.sub-empty .sub-top .toku { color: #000; font-weight: 900; }
     body { background: #fff; padding-bottom: 0; }
   }
 </style>
@@ -395,7 +420,7 @@
 <div class="app" id="app"></div>
 <script>
 "use strict";
-/* 書留 通常 郵便物出入票（GitHub版）
+/* 書留郵便物出入票（GitHub版）
    1つのHTMLファイルで動く版。入力した数値・欄指定・前年入力は
    このブラウザの中（localStorage）に保存され、月報まで残ります。
    別のPC・別のブラウザとは共有されません。バックアップの書き出し／
@@ -652,9 +677,11 @@ function zanGrandTotal(values, grey) {
 
 /* ---------------- 画面の状態 ---------------- */
 var view = "sheet";
+var tallyMode = "half"; /* 集計タブの中の切替："half"＝午前・午後集計／"report"＝月報 */
 var date = toDateString(new Date());
 var month = date.slice(0, 7);
 var designateMode = false;
+var backupMenuOpen = false;
 /* 表の表示倍率：標準は60%。選択はこのブラウザに保存する（数値データとは別キー）。
    "fit" は全体表示（画面幅に合わせる）。 */
 var SCALE_KEY = "shuryu-deirihyo-github-scale-v1";
@@ -932,12 +959,12 @@ function sheetTableHtml(calc) {
     + "【灰色欄】入力不可欄。「灰色欄指定」で切替（全日付共通・自動保存）。各行合計欄も指定可。不要合計は灰色・非表示、計算影響なし。"
     + "【照合】各行「入＝出（差立＋配達＋窓交付）＋残」。入空欄でも出・残有なら不一致警告。「締めOK」条件：入1件以上、全行一致、前日繰越一致、特送別計≦主数。"
     + "【繰越】前日票有の場合のみ、前日繰越持ち戻り数と前日残合計を照合。不一致時は警告＋前日繰越行を赤表示。自動繰越（設定不要）：前日残合計（窓交付含む）を、翌日票表示時に空欄の前日繰越持ち戻り欄へ自動入力。青「前日残を繰越」・橙「残数を翌日へ繰越」は手動上書き。"
-    + "【選択欄】選択欄のみ黄地＋赤太枠（十字表示なし）。現在地「行名×列項目名」・表示中グループ（残の部が画面外なら「残の部→」）・入計／出計／残計／差（差＝入計－（出計＋残計））は上部ツールバーの黒い表示、締め状態・保存状態はバックアップ読込の右に常時表示。列は入（青）・差立（緑）・配達（黄）・窓交付（紫）・残（青緑）に色分けし合計列は濃色、グループ境目は太線。行名欄は午前（橙帯）・午後（青帯）。色分け・色帯・日付の簡略表示（画面は曜日だけ）・印鑑欄の画面非表示は画面のみで、印刷形式は不変。表は枠内で縦横スクロールし、見出し・行名は常時表示。ホイールで数値は不変、表を上下移動。Shift＋ホイールで表左右移動。"
+    + "【選択欄】選択欄のみ黄地＋赤太枠（十字表示なし）。現在地「行名×列項目名」・表示中グループ（残の部が画面外なら「残の部→」）・入計／出計／残計／差（差＝入計－（出計＋残計））は上部ツールバーの黒い表示、締め状態・保存状態はバックアップの右に常時表示。列は入（青）・差立（緑）・配達（黄）・窓交付（紫）・残（青緑）に色分けし合計列は濃色、グループ境目は太線。行名欄は午前（橙帯）・午後（青帯）。色分け・色帯・日付の簡略表示（画面は曜日だけ）・印鑑欄の画面非表示は画面のみで、印刷形式は不変。表は枠内で縦横スクロールし、見出し・行名は常時表示。ホイールで数値は不変、表を上下移動。Shift＋ホイールで表左右移動。"
     + "【キー入力】Enter＝右横の次の入力可欄へ（灰色・合計は飛ばす。行末では次の行の先頭へ。Shift＋Enter＝逆順）。矢印キー＝上下左右の入力可欄へ移動。欄選択時は数字を全選択（そのまま打てば上書き）。"
     + "【警告】空欄時は「未入力」。不一致の警告は押すとその行・欄へ移動。不一致のまま印刷する場合は一度確認。警告欄は1行分の高さを常時確保し、警告表示で表位置は不変（複数行警告時は伸長）。"
-    + "【特送別計】窓交付・不在留置欄（出・残）は2段入力：上段「特」＝特別送達別計（内数）、下段＝主数。空欄の「特」は薄表示。別計は合計加算なし。別計＞主数なら赤表示＋警告、締めOK不可（保存可）。"
+    + "【特送別計】窓交付・不在留置欄（出・残）は2段入力：上段「特」＝特別送達別計（内数）、下段＝主数。別計は合計加算なし。別計＞主数なら赤表示＋警告、締めOK不可（保存可）。"
     + "【倍率】表だけの表示倍率（標準60%）。50%・60%・70%・80%・100%・全体表示（画面幅に合わせる）から選択、選択は本ブラウザに保存。上のボタンや警告は元の大きさ。印刷形式不変。"
-    + "【保存】数値・欄指定・前年入力は本ブラウザ内に保存、月報も保持。別PC・別ブラウザと非共有。履歴・サイトデータ削除で消失。区切り毎に「バックアップ書出」推奨。読込時は現数値を置換。手動繰越の上書き・数値のある欄の灰色化は確認付き。"
+    + "【保存】数値・欄指定・前年入力は本ブラウザ内に保存、月報も保持。別PC・別ブラウザと非共有。履歴・サイトデータ削除で消失。区切り毎に「バックアップ」→「書出」推奨。読込時は現数値を置換。手動繰越の上書き・数値のある欄の灰色化は確認付き。"
     + "</p></details></div>";
   return h;
 }
@@ -1071,18 +1098,19 @@ function sheetViewHtml(tabsHtml) {
   var rel = dayDiff === -1 ? "前日の票" : dayDiff === 1 ? "翌日の票"
     : dayDiff < -1 ? (-dayDiff) + "日前" : dayDiff > 1 ? dayDiff + "日後" : null;
   /* 最上段：タイトル・日付をひとまとまりで中央に（印鑑欄は印刷のみ）。
-     画面では日付入力欄と重なる正式な日付を出さず曜日だけ示し、印刷時は日付左・題名中央・印鑑欄右に戻る。 */
+     曜日は日付入力欄と同じ枠の中に入れる。画面では日付入力欄と重なる正式な日付を
+     出さず、印刷時は日付左・題名中央・印鑑欄右に戻る。 */
   var weekday = new Date(date + "T00:00:00").getDay();
   var weekdayLabel = ["日","月","火","水","木","金","土"][weekday];
   var h = '<div class="form-head">'
-    + '<h1 class="form-title">書留 通常 郵便物出入票</h1>'
+    + '<h1 class="form-title">書留郵便物出入票</h1>'
     + '<div class="date-controls no-print">'
     + '<button type="button" class="btn btn-blue" data-action="prev-day" aria-label="前日の票へ">◀ 前日</button>'
-    + '<input type="date" class="date-input" data-date-input="1" aria-label="日付" value="' + date + '">'
+    + '<span class="date-box"><input type="date" class="date-input" data-date-input="1" aria-label="日付" value="' + date + '">'
+    + '<span class="weekday-chip' + (weekday === 0 ? " sun" : weekday === 6 ? " sat" : "") + '" aria-label="曜日：' + weekdayLabel + '曜日">' + weekdayLabel + "曜</span></span>"
     + '<button type="button" class="btn btn-orange" data-action="next-day" aria-label="翌日の票へ">翌日 ▶</button>'
     + '<button type="button" class="btn' + (date === todayStr ? " btn-black" : "") + '" data-action="today" aria-label="今日の票へ">今日</button></div>'
-    + '<div class="form-date-wrap"><p class="form-date">' + formatJapaneseDate(date) + "</p>"
-    + '<span class="weekday-chip no-print' + (weekday === 0 ? " sun" : weekday === 6 ? " sat" : "") + '">' + weekdayLabel + "曜</span>"
+    + '<div class="form-date-wrap' + (rel ? "" : " no-rel") + '"><p class="form-date">' + formatJapaneseDate(date) + "</p>"
     + (rel ? '<span class="rel-badge no-print ' + (dayDiff < 0 ? "rel-past" : "rel-future") + '">' + rel + "</span>" : "")
     + "</div>"
     + '<div class="approvals" aria-label="承認欄（局長・副部長・部長・課長・課長代理・早番・遅番）">'
@@ -1107,9 +1135,16 @@ function sheetViewHtml(tabsHtml) {
       }).join("")
     + "</select></label>"
     + '<span class="tool-sep" aria-hidden="true"></span>'
-    + '<button type="button" class="btn btn-weak" data-action="export-backup"><span class="btn-icon" aria-hidden="true">💾</span>バックアップ書出</button>'
-    + '<button type="button" class="btn btn-weak" data-action="import-backup"><span class="btn-icon" aria-hidden="true">📂</span>バックアップ読込</button>'
-    + '<input type="file" accept=".json,application/json" data-import-file="1" style="display:none" aria-label="バックアップファイルを選ぶ">'
+    + '<span class="backup-wrap" data-backup-wrap="1">'
+    + '<button type="button" class="btn btn-weak" data-action="toggle-backup-menu" aria-haspopup="menu" aria-expanded="'
+    + backupMenuOpen + '"><span class="btn-icon" aria-hidden="true">💾</span>バックアップ <span aria-hidden="true">▾</span></button>'
+    + (backupMenuOpen
+        ? '<span class="backup-menu" role="menu" aria-label="バックアップ">'
+          + '<button type="button" role="menuitem" data-action="export-backup" aria-label="バックアップ書出"><span class="btn-icon" aria-hidden="true">💾</span>書出</button>'
+          + '<button type="button" role="menuitem" data-action="import-backup" aria-label="バックアップ読込"><span class="btn-icon" aria-hidden="true">📂</span>読込</button>'
+          + "</span>"
+        : "")
+    + '<input type="file" accept=".json,application/json" data-import-file="1" style="display:none" aria-label="バックアップファイルを選ぶ"></span>'
     + '<span class="status-box" data-pos-status="1" aria-live="polite">' + statusChipsHtml(calc) + "</span>"
     + positionBarHtml(calc)
     + "</div>";
@@ -1133,7 +1168,16 @@ function sheetViewHtml(tabsHtml) {
   h += sheetTableHtml(calc);
   return h;
 }
-/* ---------------- 午前・午後集計画面 ---------------- */
+/* ---------------- 集計画面（午前・午後集計／月報を1つのタブに統合） ---------------- */
+function tallyViewHtml() {
+  var h = '<div class="tabs subtabs no-print" role="group" aria-label="集計の切替">'
+    + [["half","☀️🌙","午前・午後"],["report","📊","月報"]].map(function (t) {
+        return '<button type="button" data-action="tally-mode" data-mode="' + t[0] + '" aria-pressed="'
+          + (tallyMode === t[0]) + '"><span class="btn-icon" aria-hidden="true">' + t[1] + "</span>" + t[2] + "</button>";
+      }).join("") + "</div>";
+  return h + (tallyMode === "report" ? reportViewHtml() : summaryViewHtml());
+}
+/* ---------------- 午前・午後集計 ---------------- */
 function halfSummaryFrom(arr) {
   function v(c) { return arr[c] || 0; }
   function sumRange(a, b) { var s = 0; for (var c = a; c <= b; c++) s += v(c); return s; }
@@ -1351,7 +1395,7 @@ function reportViewHtml() {
     + "</div></div></section>";
 
   h += '<details class="help plain"><summary>説明</summary>'
-    + '<p class="dim">保存済日票から自動集計。入・出・残合計は日票合計行と同一算定、灰色欄は除外。「残・窓交付 不在留置」＝残の窓交付・不在留置列合計。前月差＝保存済前月票の月合計との差。前年差＝前年紙票の月合計（上欄入力・月別保存）との差。印刷はA4形式（入力欄除く）。数値は本ブラウザ内保存のため、別PC・別ブラウザでは空。バックアップ書出は出入票画面。</p></details>';
+    + '<p class="dim">保存済日票から自動集計。入・出・残合計は日票合計行と同一算定、灰色欄は除外。「残・窓交付 不在留置」＝残の窓交付・不在留置列合計。前月差＝保存済前月票の月合計との差。前年差＝前年紙票の月合計（上欄入力・月別保存）との差。印刷はA4形式（入力欄除く）。数値は本ブラウザ内保存のため、別PC・別ブラウザでは空。バックアップは出入票画面。</p></details>';
   h += "</div></div>";
   return h;
 }
@@ -1361,12 +1405,11 @@ function render() {
   /* 出入票画面だけ画面の高さいっぱいを表に使う（全体表示時は高さ固定を外す） */
   appEl.className = "app" + (view === "sheet" ? " sheet-mode" + (scaleMode === "fit" ? " fit-mode" : "") : "");
   var tabs = '<div class="tabs no-print" role="group" aria-label="画面切替">'
-    + [["sheet","📋","出入票"],["summary","☀️🌙","午前・午後集計"],["report","📊","月報"]].map(function (t) {
+    + [["sheet","📋","出入票"],["tally","🧮","集計"]].map(function (t) {
         return '<button type="button" data-action="tab" data-view="' + t[0] + '" aria-pressed="'
           + (view === t[0]) + '"><span class="btn-icon" aria-hidden="true">' + t[1] + "</span>" + t[2] + "</button>";
       }).join("") + "</div>";
-  var body = view === "report" ? reportViewHtml()
-    : view === "summary" ? summaryViewHtml() : sheetViewHtml(tabs);
+  var body = view === "tally" ? tallyViewHtml() : sheetViewHtml(tabs);
   appEl.innerHTML = (view === "sheet" ? "" : tabs) + "<main>" + body + "</main>";
   lastViewGroupHtml = "";
   if (view === "sheet") decorateSheet();
@@ -1618,7 +1661,25 @@ function jumpToCell(r, c, sub) {
     selectCell(r, c);
   }
 }
+/* バックアップメニューは外側を押すと閉じる（他の操作はそのまま実行される）。
+   再描画せずメニューだけ消すので、入力中の欄のフォーカスは邪魔しない。 */
+document.addEventListener("click", function (e) {
+  if (!backupMenuOpen) return;
+  if (e.target.closest && e.target.closest("[data-backup-wrap]")) return;
+  backupMenuOpen = false;
+  var menu = appEl.querySelector(".backup-menu");
+  if (menu) menu.remove();
+  var menuBtn = appEl.querySelector('[data-action="toggle-backup-menu"]');
+  if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+});
 appEl.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && backupMenuOpen) {
+    backupMenuOpen = false;
+    render();
+    var menuBtn = appEl.querySelector('[data-action="toggle-backup-menu"]');
+    if (menuBtn) menuBtn.focus();
+    return;
+  }
   var t = e.target;
   if (!t.getAttribute) return;
   var isMain = !!t.getAttribute("data-cellinput");
@@ -1857,6 +1918,10 @@ appEl.addEventListener("click", function (e) {
     pendingAction = null;
     if (view === "sheet") { notice = null; openSheet(date); }
     render();
+  } else if (action === "tally-mode") {
+    tallyMode = btn.getAttribute("data-mode");
+    pendingAction = null;
+    render();
   } else if (action === "prev-day") {
     gotoDate(shiftDate(date, -1));
   } else if (action === "next-day") {
@@ -1900,9 +1965,17 @@ appEl.addEventListener("click", function (e) {
     requestCarryPrev();
   } else if (action === "carry-next") {
     requestCarryNext();
+  } else if (action === "toggle-backup-menu") {
+    backupMenuOpen = !backupMenuOpen;
+    render();
+    var menuBtn = appEl.querySelector('[data-action="toggle-backup-menu"]');
+    if (menuBtn) menuBtn.focus();
   } else if (action === "export-backup") {
+    backupMenuOpen = false;
     exportBackup();
   } else if (action === "import-backup") {
+    backupMenuOpen = false;
+    render();
     var fileInput = appEl.querySelector("[data-import-file]");
     if (fileInput) fileInput.click();
   } else if (action === "apply-import") {
