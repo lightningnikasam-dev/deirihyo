@@ -64,17 +64,17 @@
   .bold { font-weight: 700; }
   .notice { margin: 3px 0 0; font-size: 12px; font-weight: 700; }
 
-  /* 最上段1行：左にタイトル、次に日付、右端に印鑑欄（画面では小さく） */
-  .form-head { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; row-gap: 3px; }
-  .form-title { flex: none; margin: 0; text-align: left; font-size: 15px; letter-spacing: .03em; white-space: nowrap; }
+  /* 最上段：タイトル〜日付〜印鑑欄をひとまとまりで中央に（画面では小さく、折り返しも中央） */
+  .form-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 10px; row-gap: 3px; }
+  .form-title { flex: none; margin: 0; text-align: center; font-size: 15px; letter-spacing: .03em; white-space: nowrap; }
   @media (min-width: 640px) { .form-title { font-size: 17px; } }
-  .date-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; }
+  .date-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 3px; }
   .form-date-wrap { display: inline-flex; align-items: center; }
   .form-date { display: inline; margin: 0; font-size: 12px; font-weight: 700; white-space: nowrap; }
   .rel-badge { display: inline-block; margin-left: 6px; border: 1px solid; border-radius: 999px; padding: 0 7px; font-size: 11px; font-weight: 700; }
   .rel-past { border-color: #2563eb; background: #dbeafe; color: #1e3a8a; }
   .rel-future { border-color: #ea580c; background: #ffedd5; color: #7c2d12; }
-  .approvals { display: flex; overflow: hidden; margin-left: auto; border: 2px solid #000; border-radius: 6px; }
+  .approvals { display: flex; flex: none; overflow: hidden; border: 2px solid #000; border-radius: 6px; }
   .approvals div { width: 29px; border-right: 1px solid #000; }
   @media (min-width: 640px) { .approvals div { width: 32px; } }
   .approvals div:last-child { border-right: 0; }
@@ -246,7 +246,7 @@
     /* 画面用の高さ固定・縮小した見出しは印刷では元に戻す（印刷の形は従来どおり） */
     .app.sheet-mode { display: block; height: auto; }
     .app.sheet-mode > main { display: block; }
-    .form-head { align-items: flex-start; }
+    .form-head { align-items: flex-start; justify-content: flex-start; }
     .form-date-wrap { order: -1; }
     .form-date { font-size: 16px; }
     .form-title { order: 0; flex: 1; text-align: center; font-size: 24px; letter-spacing: .1em; }
@@ -863,7 +863,7 @@ function sheetViewHtml(tabsHtml) {
   var dayDiff = Math.round((new Date(date + "T00:00:00") - new Date(todayStr + "T00:00:00")) / 86400000);
   var rel = dayDiff === -1 ? "前日の票" : dayDiff === 1 ? "翌日の票"
     : dayDiff < -1 ? (-dayDiff) + "日前" : dayDiff > 1 ? dayDiff + "日後" : null;
-  /* 最上段1行：タイトル・日付・印鑑欄。印刷時は日付左・題名中央・印鑑欄右に戻る。 */
+  /* 最上段：タイトル・日付・印鑑欄をひとまとまりで中央に。印刷時は日付左・題名中央・印鑑欄右に戻る。 */
   var h = '<div class="form-head">'
     + '<h1 class="form-title">書留 通常 郵便物出入票</h1>'
     + '<div class="date-controls no-print">'
